@@ -1,0 +1,575 @@
+{% extends "base.html" %} {% block title %} Game Accuracy &amp; Errors |
+GrandMasterLens {% endblock %} {% block page_css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/game-accuracy.css') }}" />
+{% endblock %} {% block content %}
+
+<main class="game-accuracy-main">
+    <div class="game-accuracy-page">
+        <section class="accuracy-game-header">
+            <div class="accuracy-game-details">
+                <div class="accuracy-title-line">
+                    <h1>
+                        Carlsen vs Nakamura
+                        <span>· B90 Sicilian Najdorf (42 Moves)</span>
+                    </h1>
+                    <span class="accuracy-result">1–0</span>
+                </div>
+                <div class="accuracy-game-meta">
+                    <span class="accuracy-engine-tag">
+                        <i></i>
+                        Stockfish 16.1 NNUE · Depth 32
+                    </span>
+                    <span>Static sample data · UI preview only</span>
+                </div>
+            </div>
+            <div class="accuracy-header-actions">
+                <button class="accuracy-button" type="button">
+                    <span class="material-symbols-outlined">download</span>
+                    Export Accuracy Report
+                </button>
+                <button
+                    class="accuracy-button accuracy-primary-button"
+                    id="review-errors"
+                    type="button"
+                >
+                    <span class="material-symbols-outlined">play_arrow</span>
+                    Review All Mistakes
+                </button>
+            </div>
+        </section>
+
+        <section class="accuracy-player-grid">
+            <article class="accuracy-card accuracy-player-card">
+                <div class="accuracy-player-details">
+                    <div class="accuracy-player-heading">
+                        <span
+                            class="accuracy-side-marker accuracy-white-marker"
+                            title="White Pieces"
+                        ></span>
+                        <div>
+                            <div class="accuracy-player-name">
+                                <h2>Magnus Carlsen</h2>
+                                <span
+                                    class="player__badge player__badge--gm"
+                                ></span>
+                            </div>
+                            <p>White · Winner</p>
+                        </div>
+                    </div>
+                    <div class="accuracy-stat-grid">
+                        <div class="accuracy-stat">
+                            <span>ACPL</span>
+                            <strong>11.4</strong>
+                        </div>
+                        <div class="accuracy-stat">
+                            <span>Est. Performance</span>
+                            <strong class="accuracy-white-text">3050</strong>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="accuracy-ring"
+                    data-accuracy="96.8"
+                    aria-label="White accuracy 96.8 percent"
+                >
+                    <div class="accuracy-ring-content">
+                        <strong class="accuracy-ring-value">96.8%</strong>
+                        <span>Accuracy</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="accuracy-card accuracy-player-card">
+                <div class="accuracy-player-details">
+                    <div class="accuracy-player-heading">
+                        <span
+                            class="accuracy-side-marker accuracy-black-marker"
+                            title="Black Pieces"
+                        ></span>
+                        <div>
+                            <div class="accuracy-player-name">
+                                <h2>Hikaru Nakamura</h2>
+                                <span
+                                    class="player__badge player__badge--gm"
+                                ></span>
+                            </div>
+                            <p>Black · Resigned</p>
+                        </div>
+                    </div>
+                    <div class="accuracy-stat-grid">
+                        <div class="accuracy-stat">
+                            <span>ACPL</span>
+                            <strong>34.8</strong>
+                        </div>
+                        <div class="accuracy-stat">
+                            <span>Est. Performance</span>
+                            <strong class="accuracy-black-text">2740</strong>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="accuracy-ring accuracy-ring-black"
+                    data-accuracy="89.4"
+                    aria-label="Black accuracy 89.4 percent"
+                >
+                    <div class="accuracy-ring-content">
+                        <strong class="accuracy-ring-value">89.4%</strong>
+                        <span>Accuracy</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="accuracy-breakdown-grid">
+            <article class="accuracy-card classification-card">
+                <div class="accuracy-section-heading">
+                    <h2>Move Classification Matrix</h2>
+                    <div class="classification-count-heading">
+                        <span>White</span>
+                        <span>Black</span>
+                    </div>
+                </div>
+                <div class="classification-list">
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span
+                                class="move-badge brilliant"
+                                aria-hidden="true"
+                            >
+                                <span
+                                    class="icon icon-brilliant"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Brilliant</span>
+                        </div>
+                        <span class="classification-count">1</span>
+                        <span class="classification-count">0</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span class="move-badge great" aria-hidden="true">
+                                <span
+                                    class="icon icon-great"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Great</span>
+                        </div>
+                        <span class="classification-count">2</span>
+                        <span class="classification-count">0</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span class="move-badge best" aria-hidden="true">
+                                <span
+                                    class="icon icon-best"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Best</span>
+                        </div>
+                        <span class="classification-count">20</span>
+                        <span class="classification-count">14</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span
+                                class="move-badge excellent"
+                                aria-hidden="true"
+                            >
+                                <span
+                                    class="icon icon-excellent"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Excellent</span>
+                        </div>
+                        <span class="classification-count">9</span>
+                        <span class="classification-count">10</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span class="move-badge good" aria-hidden="true">
+                                <span
+                                    class="icon icon-good"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Good</span>
+                        </div>
+                        <span class="classification-count">3</span>
+                        <span class="classification-count">4</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span
+                                class="move-badge inaccuracy"
+                                aria-hidden="true"
+                            >
+                                <span
+                                    class="icon icon-inaccuracy"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Inaccuracy</span>
+                        </div>
+                        <span class="classification-count">2</span>
+                        <span class="classification-count">4</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span class="move-badge mistake" aria-hidden="true">
+                                <span
+                                    class="icon icon-mistake"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Mistake</span>
+                        </div>
+                        <span class="classification-count">0</span>
+                        <span class="classification-count">3</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span class="move-badge miss" aria-hidden="true">
+                                <span
+                                    class="icon icon-miss"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Miss</span>
+                        </div>
+                        <span class="classification-count">0</span>
+                        <span class="classification-count">1</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span class="move-badge blunder" aria-hidden="true">
+                                <span
+                                    class="icon icon-blunder"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Blunder</span>
+                        </div>
+                        <span class="classification-count">0</span>
+                        <span class="classification-count">3</span>
+                    </div>
+                    <div class="classification-row">
+                        <div class="classification-label">
+                            <span class="move-badge book" aria-hidden="true">
+                                <span
+                                    class="icon icon-book"
+                                    aria-hidden="true"
+                                ></span>
+                            </span>
+                            <span class="classification-name">Book</span>
+                        </div>
+                        <span class="classification-count">5</span>
+                        <span class="classification-count">3</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="accuracy-card phase-accuracy-card">
+                <div class="accuracy-section-heading">
+                    <h2>Phase-by-Phase Accuracy</h2>
+                    <div class="phase-legend">
+                        <span>
+                            <i class="phase-legend-white"></i>
+                            White
+                        </span>
+                        <span>
+                            <i class="phase-legend-black"></i>
+                            Black
+                        </span>
+                    </div>
+                </div>
+                <div class="phase-list">
+                    <div class="phase-row">
+                        <div class="phase-row-heading">
+                            <span>
+                                Opening
+                                <small>(Moves 1–12)</small>
+                            </span>
+                            <div>
+                                <b class="accuracy-white-text">98.5%</b>
+                                <span>vs</span>
+                                <b class="accuracy-black-text">96.2%</b>
+                            </div>
+                        </div>
+                        <div class="phase-bars">
+                            <div class="phase-track">
+                                <span
+                                    class="phase-fill phase-fill-white"
+                                    style="width: 98.5%"
+                                ></span>
+                            </div>
+                            <div class="phase-track">
+                                <span
+                                    class="phase-fill phase-fill-black"
+                                    style="width: 96.2%"
+                                ></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="phase-row">
+                        <div class="phase-row-heading">
+                            <span>
+                                Middlegame
+                                <small>(Moves 13–29)</small>
+                            </span>
+                            <div>
+                                <b class="accuracy-white-text">96.1%</b>
+                                <span>vs</span>
+                                <b class="accuracy-black-text">86.4%</b>
+                            </div>
+                        </div>
+                        <div class="phase-bars">
+                            <div class="phase-track">
+                                <span
+                                    class="phase-fill phase-fill-white"
+                                    style="width: 96.1%"
+                                ></span>
+                            </div>
+                            <div class="phase-track">
+                                <span
+                                    class="phase-fill phase-fill-black"
+                                    style="width: 86.4%"
+                                ></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="phase-row">
+                        <div class="phase-row-heading">
+                            <span>
+                                Endgame
+                                <small>(Moves 30–42)</small>
+                            </span>
+                            <div>
+                                <b class="accuracy-white-text">95.8%</b>
+                                <span>vs</span>
+                                <b class="accuracy-black-text">81.0%</b>
+                            </div>
+                        </div>
+                        <div class="phase-bars">
+                            <div class="phase-track">
+                                <span
+                                    class="phase-fill phase-fill-white"
+                                    style="width: 95.8%"
+                                ></span>
+                            </div>
+                            <div class="phase-track">
+                                <span
+                                    class="phase-fill phase-fill-black"
+                                    style="width: 81%"
+                                ></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="accuracy-errors-grid">
+            <article class="accuracy-card errors-card">
+                <div class="accuracy-section-heading errors-heading">
+                    <div>
+                        <h2>Critical Errors &amp; Missed Opportunities</h2>
+                        <p>
+                            Select a sample moment to update the preview
+                            details.
+                        </p>
+                    </div>
+                    <span class="error-count-badge">
+                        <span class="material-symbols-outlined">warning</span>
+                        3 Key Moments
+                    </span>
+                </div>
+
+                <div class="accuracy-error-list" id="error-list">
+                    <article
+                        class="accuracy-error-row"
+                        data-best="17... Be7"
+                        data-classification="mistake"
+                        data-loss="-1.10"
+                        data-move="17... h6?"
+                        data-note="Weakens the g6 square and loses tempo against White's kingside pawn storm."
+                        data-position-eval="+0.15"
+                        tabindex="0"
+                    >
+                        <div class="accuracy-error-details">
+                            <div class="error-classification-label">
+                                <span
+                                    class="move-badge mistake"
+                                    aria-hidden="true"
+                                >
+                                    <span
+                                        class="icon icon-mistake"
+                                        aria-hidden="true"
+                                    ></span>
+                                </span>
+                                <span class="error-classification-name"
+                                    >Mistake</span
+                                >
+                            </div>
+                            <div>
+                                <h3>
+                                    17... h6?
+                                    <span>−1.10</span>
+                                </h3>
+                                <p>
+                                    Best Alternative:
+                                    <b>17... Be7</b>
+                                    <i>·</i>
+                                    Eval Loss:
+                                    <strong>−1.10</strong>
+                                </p>
+                            </div>
+                        </div>
+                        <button class="accuracy-review-button" type="button">
+                            Review on Board →
+                        </button>
+                    </article>
+
+                    <article
+                        class="accuracy-error-row"
+                        data-best="24... Nd7"
+                        data-classification="mistake"
+                        data-loss="-1.70"
+                        data-move="24... Qe7?"
+                        data-note="Allows White's knight to occupy d5 with tempo, paralyzing Black's queenside counterplay."
+                        data-position-eval="+2.40"
+                        tabindex="0"
+                    >
+                        <div class="accuracy-error-details">
+                            <div class="error-classification-label">
+                                <span
+                                    class="move-badge mistake"
+                                    aria-hidden="true"
+                                >
+                                    <span
+                                        class="icon icon-mistake"
+                                        aria-hidden="true"
+                                    ></span>
+                                </span>
+                                <span class="error-classification-name"
+                                    >Mistake</span
+                                >
+                            </div>
+                            <div>
+                                <h3>
+                                    24... Qe7?
+                                    <span>−1.70</span>
+                                </h3>
+                                <p>
+                                    Best Alternative:
+                                    <b>24... Nd7</b>
+                                    <i>·</i>
+                                    Eval Loss:
+                                    <strong>−1.70</strong>
+                                </p>
+                            </div>
+                        </div>
+                        <button class="accuracy-review-button" type="button">
+                            Review on Board →
+                        </button>
+                    </article>
+
+                    <article
+                        class="accuracy-error-row active"
+                        data-best="31... Kg7"
+                        data-classification="blunder"
+                        data-loss="-4.30"
+                        data-move="31... Rxf3??"
+                        data-note="Decisive blunder allowing 32. Qxf3! with an unstoppable mating attack on the f-file."
+                        data-position-eval="+5.80"
+                        tabindex="0"
+                        aria-current="true"
+                    >
+                        <div class="accuracy-error-details">
+                            <div class="error-classification-label">
+                                <span
+                                    class="move-badge blunder"
+                                    aria-hidden="true"
+                                >
+                                    <span
+                                        class="icon icon-blunder"
+                                        aria-hidden="true"
+                                    ></span>
+                                </span>
+                                <span class="error-classification-name"
+                                    >Blunder</span
+                                >
+                            </div>
+                            <div>
+                                <h3>
+                                    31... Rxf3??
+                                    <span>−4.30</span>
+                                </h3>
+                                <p>
+                                    Best Alternative:
+                                    <b>31... Kg7</b>
+                                    <i>·</i>
+                                    Eval Loss:
+                                    <strong>−4.30</strong>
+                                </p>
+                            </div>
+                        </div>
+                        <button class="accuracy-review-button" type="button">
+                            Review on Board →
+                        </button>
+                    </article>
+                </div>
+            </article>
+
+            <article class="accuracy-card accuracy-preview-card">
+                <div class="accuracy-preview-heading">
+                    <div>
+                        <h2 id="preview-title">Position: 31... Rxf3??</h2>
+                        <p id="preview-best">Missed Best: 31... Kg7 (−4.30)</p>
+                    </div>
+                    <span class="preview-eval" id="preview-eval"
+                        >Eval: +5.80</span
+                    >
+                </div>
+                <div
+                    class="accuracy-board-frame"
+                    id="accuracy-board-wrapper"
+                    role="img"
+                    aria-label="Static sample chess position for the selected error"
+                >
+                    <canvas
+                        id="accuracy-logic-canvas"
+                        class="accuracy-board-canvas accuracy-logic-layer"
+                        aria-hidden="true"
+                    ></canvas>
+                    <div id="accuracy-board"></div>
+                    <canvas
+                        id="accuracy-arrow-canvas"
+                        class="accuracy-board-canvas accuracy-arrow-layer"
+                        aria-hidden="true"
+                    ></canvas>
+                </div>
+                <p class="accuracy-preview-note" id="preview-note">
+                    Decisive blunder allowing 32. Qxf3! with an unstoppable
+                    mating attack on the f-file.
+                </p>
+                <p class="accuracy-preview-disclaimer">
+                    Board position and report figures are visual placeholders
+                    pending backend data.
+                </p>
+            </article>
+        </section>
+    </div>
+</main>
+
+{% endblock %} {% block page_js %}
+
+<script src="{{ url_for('static', filename='js/bord-arrows.js') }}"></script>
+<script src="{{ url_for('static', filename='js/logic-moves.js') }}"></script>
+<script src="{{ url_for('static', filename='js/menu_activity.js') }}"></script>
+<script src="{{ url_for('static', filename='js/game-accuracy.js') }}"></script>
+{% endblock %}

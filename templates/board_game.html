@@ -1,0 +1,468 @@
+{% extends "base.html" %} {% block title %} Chess Analysess {% endblock %} {%
+block content %}
+<main>
+    <!-- 1. شريط الإجراءات العلوي -->
+    <div class="top-action-bar">
+        <div class="bar-left-info">
+            <div class="engine-status-wrapper">
+                <div class="point-status"></div>
+                <span class="engine-name"> STOCKFISH 16.1 </span>
+                <span class="depth">| Depth 32</span>
+            </div>
+        </div>
+        <!-- bar-left-info -->
+
+        <div class="opennig-info">
+            <span class="material-symbols-outlined">menu_book</span>
+            <span class="open-name">Sicilian Defense: Najdorf</span>
+            <span class="ECO">B90</span>
+        </div>
+
+        <div class="bar-actions">
+            <button class="btn btn-save bg-green">
+                <span class="material-symbols-outlined text-[18px]"
+                    >bookmark</span
+                >
+                Save Game & Analysis
+            </button>
+            <button id="Import-game-board" class="btn btn-import">
+                <span class="material-symbols-outlined text-[18px]"
+                    >file_upload</span
+                >
+                Import PGN / FEN
+            </button>
+            <button class="btn btn-archive">
+                <span class="material-symbols-outlined text-[18px]"
+                    >history</span
+                >
+                Analysis Archive
+                <span class="archive-count">14</span>
+            </button>
+            <button
+                class="btn btn-style"
+                title="Customize Board Colors & Arrows"
+            >
+                <span class="material-symbols-outlined text-[18px]"
+                    >palette</span
+                >
+            </button>
+        </div>
+        <!-- bar-actions -->
+    </div>
+    <!-- top-action-bar -->
+
+    <!-- 2. حاوية رقعة الشطرنج والكانفاس -->
+    <div class="game-analysess">
+        <div class="left">
+            <div class="engine-evaluation">
+                <div class="title">
+                    <div class="title-left">
+                        <span class="material-symbols-outlined">speed</span>
+                        <span class="name">Engine Evaluation</span>
+                    </div>
+                    <div class="eval-engine">
+                        <span>+0.82</span>
+                    </div>
+                </div>
+                <div class="evaluation-bar">
+                    <div class="bar">
+                        <div class="white-eval" style="width: 58%"></div>
+                    </div>
+                    <div class="eval-detalies">
+                        <span class="white-advantage"
+                            >White Advantage (+0.82)</span
+                        >
+                        <span class="speed">Speed: 3.4M nps</span>
+                    </div>
+                </div>
+                <div class="suggested-moves">
+                    <div class="move active">
+                        <div class="move-detailse">
+                            <span class="point green"></span>
+                            <span class="number-move">1.</span>
+                            <span class="moves-name">e4 e5</span>
+                        </div>
+                        <span class="evalue-add green">+0.82</span>
+                    </div>
+                    <div class="move">
+                        <div class="move-detailse">
+                            <span class="point"></span>
+                            <span class="number-move">2.</span>
+                            <span class="moves-name">Nf3 Nc6</span>
+                        </div>
+                        <span class="evalue-add">+0.45</span>
+                    </div>
+                    <div class="move">
+                        <div class="move-detailse">
+                            <span class="point"></span>
+                            <span class="number-move">2.</span>
+                            <span class="moves-name">Bb6 Nf3</span>
+                        </div>
+                        <span class="evalue-add">+0.28</span>
+                    </div>
+                </div>
+            </div>
+            <div class="game-history">
+                <div class="head">
+                    <span class="title">Move list</span>
+                    <span class="count-move"> Move 4/6 </span>
+                </div>
+                <div class="list-moves">
+                    <div class="move">
+                        <span class="move-number">1.</span>
+                        <div class="moves">
+                            <div class="white-move">
+                                <span class="move-code">e4</span>
+                                <span class="icon icon-best"></span>
+                            </div>
+                            <!--white-move-->
+                            <div class="balck-move">
+                                <span class="move-code">c5</span>
+                                <span class="icon icon-good"></span>
+                            </div>
+                        </div>
+                        <!--black-move-->
+                    </div>
+                    <!--move-->
+                    <div class="move">
+                        <span class="move-number">2.</span>
+                        <div class="moves">
+                            <div class="white-move">
+                                <span class="move-code">Nf3</span>
+                                <span class="icon icon-best"></span>
+                            </div>
+                            <!--white-move-->
+                            <div class="balck-move">
+                                <span class="move-code">d6</span>
+                                <span class="icon icon-good"></span>
+                            </div>
+                        </div>
+                        <!--black-move-->
+                    </div>
+                    <!--move-->
+                    <div class="move active">
+                        <span class="move-number">3.</span>
+                        <div class="moves">
+                            <div class="white-move active">
+                                <span class="move-code">d4</span>
+                                <span class="accurcy-move">99%</span>
+                            </div>
+                            <!--white-move-->
+                            <div class="balck-move">
+                                <span class="move-code">cxd4</span>
+                                <span class="icon icon-best"></span>
+                            </div>
+                        </div>
+                        <!--black-move-->
+                    </div>
+                    <!--move-->
+                    <div class="move">
+                        <span class="move-number">4.</span>
+                        <div class="moves">
+                            <div class="white-move">
+                                <span class="move-code">Nxd4</span>
+                                <span class="icon icon-best"></span>
+                            </div>
+                            <!--white-move-->
+                            <div class="balck-move">
+                                <span class="move-code">Nc6</span>
+                                <span class="icon icon-inaccuracy"></span>
+                            </div>
+                        </div>
+                        <!--black-move-->
+                    </div>
+                    <!--move-->
+                </div>
+                <!--list-move-->
+            </div>
+        </div>
+        <div class="center">
+            <div class="game">
+                <div class="black-player player">
+                    <div class="left">
+                        <div class="player-image">
+                            <span class="material-symbols-outlined"
+                                >person</span
+                            >
+                        </div>
+                        <div class="palyer-info">
+                            <div class="player-name">
+                                <span class="name">Magnus Carlsen</span>
+                                <span class="player__badge player__badge--gm">
+                                </span>
+                            </div>
+                            <div class="plyer-on-game-details">
+                                Rating: 2882 • Black
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right">
+                        <div class="picess-takes">
+                            <span class="material-symbols-outlined"
+                                >chess_rook</span
+                            >
+                            <span class="material-symbols-outlined"
+                                >chess_queen</span
+                            >
+                            <span class="material-symbols-outlined"
+                                >chess_knight</span
+                            >
+                        </div>
+                        <div class="time">04:42</div>
+                    </div>
+                </div>
+                <!--top-player player-->
+                <div class="bord">
+                    <div class="eval_bar">
+                        <span id="bord-eval-bar" class="eval_value black bottom"
+                            >+0.8</span
+                        >
+                        <div class="white-advantage white-dwon"></div>
+                    </div>
+
+                    <div id="board_wrapper" class="board-container">
+                        <canvas
+                            id="annotation_canvas"
+                            width="480"
+                            height="480"
+                        ></canvas>
+                        <canvas
+                            id="logic-moves-canvas"
+                            width="480"
+                            height="480"
+                        ></canvas>
+                        <div id="board"></div>
+                    </div>
+                    <!--board_wrapper-->
+                </div>
+                <div class="white-player player">
+                    <div class="left">
+                        <div class="player-image">
+                            <span class="material-symbols-outlined"
+                                >person</span
+                            >
+                        </div>
+                        <div class="palyer-info">
+                            <div class="player-name">
+                                <span class="name">Garry Kasparov</span>
+                                <span class="player__badge player__badge--gm">
+                                </span>
+                            </div>
+                            <div class="plyer-on-game-details">
+                                Rating: 2851 • White
+                            </div>
+                        </div>
+                    </div>
+                    <div class="right">
+                        <div class="picess-takes">
+                            <span class="material-symbols-outlined"
+                                >chess_pawn</span
+                            >
+                            <span class="material-symbols-outlined"
+                                >chess_bishop</span
+                            >
+                            <span class="material-symbols-outlined"
+                                >chess_rook</span
+                            >
+                            <span class="material-symbols-outlined"
+                                >chess_queen</span
+                            >
+                            <span class="material-symbols-outlined"
+                                >chess_knight</span
+                            >
+                        </div>
+                        <div class="time">07:15</div>
+                    </div>
+                </div>
+            </div>
+            <!--game-->
+
+            <div class="game-controll">
+                <div class="buttons-moves-controll">
+                    <button class="first-move">
+                        <span class="material-symbols-outlined"
+                            >first_page</span
+                        >
+                    </button>
+                    <button class="back-move">
+                        <span class="material-symbols-outlined"
+                            >chevron_left</span
+                        >
+                    </button>
+                    <button class="play-all-game bg-green">
+                        <span class="material-symbols-outlined"
+                            >play_arrow</span
+                        >
+                    </button>
+                    <button class="next-move">
+                        <span class="material-symbols-outlined"
+                            >chevron_right</span
+                        >
+                    </button>
+                    <button class="end-move">
+                        <span class="material-symbols-outlined">last_page</span>
+                    </button>
+                </div>
+
+                <div class="bord-controll">
+                    <button class="flip" id="flip-board">
+                        <span class="material-symbols-outlined">sync</span
+                        ><span>Flip Board</span>
+                    </button>
+                    <button class="tactical-arrows active">
+                        <span class="material-symbols-outlined">insights</span
+                        ><span>Tactical Arrows</span>
+                    </button>
+                </div>
+            </div>
+            <!--game-controll-->
+        </div>
+        <!--center-->
+
+        <div class="right">
+            <div class="move-accurcy">
+                <div class="title">
+                    <span>Move Accuracy Breakdown (Nc6)</span>
+                </div>
+                <div class="move-type">
+                    <div class="type">
+                        <div class="icon inaccuracy">
+                            <span class="icon icon-inaccuracy"></span>
+                        </div>
+                        <div class="info">
+                            <span class="name inaccuracy">Inaccuracy</span>
+                            <div class="comment">
+                                Allows quick pressure on White's d-file
+                                queenside.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--move-type-->
+
+                <div class="move-play-option">
+                    <div class="player-move">
+                        <span class="title">Player Move</span>
+                        <span class="move">4... Nc6</span>
+                        <span class="eval red">-0.38 loss</span>
+                    </div>
+                    <div class="optioan-move">
+                        <span class="title">Optional Move</span>
+                        <span class="move green">4... a6 (Najdorf)</span>
+                        <span class="eval green">+0.82 advantage</span>
+                    </div>
+                </div>
+                <!--move-paly-option-->
+            </div>
+            <!--move-accurcy-->
+
+            <div class="masters-database">
+                <div class="hedder">
+                    <div class="title">
+                        <div class="icon">
+                            <span
+                                class="material-symbols-outlined text-[18px] text-primary"
+                                >analytics</span
+                            >
+                        </div>
+                        <span>Masters Database</span>
+                    </div>
+                    <!--title-->
+                    <div class="total-games">
+                        <span> 328,140 Games </span>
+                    </div>
+                    <!--total-games-->
+                </div>
+                <!--title-->
+
+                <div class="opening-moves">
+                    <div class="branch">
+                        <div class="details">
+                            <div class="move">
+                                <span class="move-number">5.</span>
+                                <span class="move-code">Nc3</span>
+                            </div>
+                            <!--move-->
+
+                            <div class="total-moves">184,200 games</div>
+                            <!--total-moves-->
+                        </div>
+                        <!--details-->
+
+                        <div class="bar">
+                            <div class="win" style="width: 38%"></div>
+                            <div class="draw" style="width: 34%"></div>
+                        </div>
+                        <!--bar-->
+                        <div class="bar-details">
+                            <span class="win-p">38%</span>
+                            <span class="draw-p">34%</span>
+                            <span class="loss-p">28%</span>
+                        </div>
+                    </div>
+                    <!--branch-->
+                    <div class="branch">
+                        <div class="details">
+                            <div class="move">
+                                <span class="move-number">5.</span>
+                                <span class="move-code">Nxc6</span>
+                            </div>
+                            <!--move-->
+
+                            <div class="total-moves">89,450 games</div>
+                            <!--total-moves-->
+                        </div>
+                        <!--details-->
+
+                        <div class="bar">
+                            <div class="win" style="width: 34%"></div>
+                            <div class="draw" style="width: 41%"></div>
+                        </div>
+                        <!--bar-->
+                        <div class="bar-details">
+                            <span class="win-p">34%</span>
+                            <span class="draw-p">41%</span>
+                            <span class="loss-p">25%</span>
+                        </div>
+                    </div>
+                    <!--branch-->
+                    <div class="branch">
+                        <div class="details">
+                            <div class="move">
+                                <span class="move-number">5.</span>
+                                <span class="move-code">Be3</span>
+                            </div>
+                            <!--move-->
+
+                            <div class="total-moves">54,490 games</div>
+                            <!--total-moves-->
+                        </div>
+                        <!--details-->
+
+                        <div class="bar">
+                            <div class="win" style="width: 42%"></div>
+                            <div class="draw" style="width: 32%"></div>
+                        </div>
+                        <!--bar-->
+                        <div class="bar-details">
+                            <span class="win-p">42%</span>
+                            <span class="draw-p">43%</span>
+                            <span class="loss-p">26%</span>
+                        </div>
+                    </div>
+                    <!--branch-->
+                </div>
+            </div>
+            <!--masters-database-->
+        </div>
+        <!--right-->
+    </div>
+    <!--game-analysess-->
+</main>
+{% endblock %} {% block page_js %}
+<script src="{{ url_for('static', filename='js/bord-arrows.js') }}"></script>
+<script src="{{ url_for('static', filename='js/logic-moves.js') }}"></script>
+<script src="{{ url_for('static', filename='js/menu_activity.js') }}"></script>
+<script src="{{ url_for('static', filename='js/move_classfication.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}

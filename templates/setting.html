@@ -1,0 +1,1260 @@
+{% extends "base.html" %} {% block title %} Chess Analysess settings {% endblock
+%} {% block top_page %}
+<div class="settings-toast" id="settings-toast">
+    <span class="material-symbols-outlined">check_circle</span>
+    <span>Preferences saved successfully</span>
+</div>
+{% endblock %} {% block content %}
+<main>
+    <div class="top">
+        <div class="info">
+            <div class="path">
+                <span class="material-symbols-outlined text-[16px]">tune</span>
+                <span class="main-path"> SYSTEM CONFIGURATION </span>
+                <span class="slash">/</span> profile: grandmasterlens (standard)
+            </div>
+            <h1 class="title">Settings & Preferences</h1>
+            <p class="description">
+                Configure engine parameters, tactical board styling, notation
+                rules, and local game storage.
+            </p>
+        </div>
+        <div class="controlls">
+            <button class="btn-reset" id="btn-reset" type="button">
+                <span class="material-symbols-outlined text-[18px]"
+                    >restart_alt</span
+                >
+                <span>Reset to Defaults</span>
+            </button>
+            <button class="btn-save bg-green" id="btn-save" type="button">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+                <span>Save Changes</span>
+            </button>
+        </div>
+    </div>
+    <div class="styles">
+        <div class="style-setting">
+            <div class="board_Visual_customization card flex flex-col">
+                <div class="top">
+                    <div class="info-side">
+                        <div class="icon">
+                            <span class="material-symbols-outlined"
+                                >palette</span
+                            >
+                        </div>
+                        <div class="info">
+                            <h2 class="title">Board & Visual Customization</h2>
+                            <p class="descrption">
+                                Theme skins, coordinate alignment, and piece
+                                geometry
+                            </p>
+                        </div>
+                    </div>
+                    <div class="padge">
+                        <span class="padge">STAGE-01</span>
+                    </div>
+                </div>
+                <!--top-->
+                <div class="board_texture_theme">
+                    <label class="side-name"> Board Texture Theme </label>
+                    <div class="templets-styles">
+                        <!-- Emerald Classic (Default) -->
+                        <div class="templet active" data-theme="emerald">
+                            <div class="templet-top">
+                                <span class="templet-name"
+                                    >Emerald Classic</span
+                                >
+                                <span
+                                    class="theme-check material-symbols-outlined"
+                                    >check_circle</span
+                                >
+                            </div>
+                            <div class="templet-preview">
+                                <div
+                                    class="light"
+                                    style="background-color: #fafafa"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #5a5959"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #5a5959"
+                                ></div>
+                                <div
+                                    class="light"
+                                    style="background-color: #fafafa"
+                                ></div>
+                            </div>
+                        </div>
+
+                        <!-- Ocean Blue -->
+                        <div class="templet" data-theme="slate">
+                            <div class="templet-top">
+                                <span class="templet-name">Slate Carbon</span>
+                                <span
+                                    class="theme-check material-symbols-outlined inactive"
+                                    >check_circle</span
+                                >
+                            </div>
+                            <div class="templet-preview">
+                                <div
+                                    class="light"
+                                    style="background-color: #334155"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #1e293b"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #1e293b"
+                                ></div>
+                                <div
+                                    class="light"
+                                    style="background-color: #334155"
+                                ></div>
+                            </div>
+                        </div>
+
+                        <!-- Walnut Wood -->
+                        <div class="templet" data-theme="walnut">
+                            <div class="templet-top">
+                                <span class="templet-name">Walnut Wood</span>
+                                <span
+                                    class="theme-check material-symbols-outlined inactive"
+                                    >check_circle</span
+                                >
+                            </div>
+                            <div class="templet-preview">
+                                <div
+                                    class="light"
+                                    style="background-color: #e8d5b5"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #956b45"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #956b45"
+                                ></div>
+                                <div
+                                    class="light"
+                                    style="background-color: #e8d5b5"
+                                ></div>
+                            </div>
+                        </div>
+
+                        <!-- Rose Quartz -->
+                        <div class="templet" data-theme="cyber">
+                            <div class="templet-top">
+                                <span class="templet-name">Cyber Matrix</span>
+                                <span
+                                    class="theme-check material-symbols-outlined inactive"
+                                    >check_circle</span
+                                >
+                            </div>
+                            <div class="templet-preview">
+                                <div
+                                    class="light"
+                                    style="background-color: #1e3a2f"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #0b1712"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #0b1712"
+                                ></div>
+                                <div
+                                    class="light"
+                                    style="background-color: #1e3a2f"
+                                ></div>
+                            </div>
+                        </div>
+
+                        <!-- Midnight -->
+                        <div class="templet" data-theme="blue">
+                            <div class="templet-top">
+                                <span class="templet-name"
+                                    >Tournament Blue</span
+                                >
+                                <span
+                                    class="theme-check material-symbols-outlined inactive"
+                                    >check_circle</span
+                                >
+                            </div>
+                            <div class="templet-preview">
+                                <div
+                                    class="light"
+                                    style="background-color: #dee3e6"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #4b7399"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #4b7399"
+                                ></div>
+                                <div
+                                    class="light"
+                                    style="background-color: #dee3e6"
+                                ></div>
+                            </div>
+                        </div>
+
+                        <!-- Desert Sand -->
+                        <div class="templet" data-theme="oled">
+                            <div class="templet-top">
+                                <span class="templet-name"
+                                    >Pitch Black OLED</span
+                                >
+                                <span
+                                    class="theme-check material-symbols-outlined inactive"
+                                    >check_circle</span
+                                >
+                            </div>
+                            <div class="templet-preview">
+                                <div
+                                    class="light"
+                                    style="background-color: #262626"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #0a0a0a"
+                                ></div>
+                                <div
+                                    class="dark"
+                                    style="background-color: #0a0a0a"
+                                ></div>
+                                <div
+                                    class="light"
+                                    style="background-color: #262626"
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="custom-color">
+                    <div class="top">
+                        <div class="info">
+                            <span class="side-name"
+                                >Custom Board Square Colors</span
+                            >
+                            <p class="side-desc">
+                                Override preset textures with any custom hex
+                                colors
+                            </p>
+                        </div>
+                        <div class="padge">
+                            <span>Live Sync</span>
+                        </div>
+                    </div>
+                    <div class="contoll">
+                        <div class="light">
+                            <input
+                                type="color"
+                                name="light-color"
+                                id="light-color"
+                                value="#dee3e6"
+                            />
+                            <div class="info">
+                                <span class="name-squre"
+                                    >Light squre color</span
+                                >
+                                <span class="desc">Base light tiles </span>
+                            </div>
+                            <input
+                                class="color-input"
+                                type="text"
+                                value="#dee3e6"
+                                maxlength="7"
+                            />
+                        </div>
+                        <div class="dark">
+                            <input
+                                type="color"
+                                name="dark-color"
+                                id="dark-color"
+                                value="#8ca2ad"
+                            />
+                            <div class="info">
+                                <span class="name-squre">Dark squre color</span>
+                                <span class="desc">Base dark tiles </span>
+                            </div>
+                            <input
+                                class="color-input"
+                                type="text"
+                                value="#8ca2ad"
+                                maxlength="7"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="piece-geometry">
+                    <div class="piece-heading">
+                        <span class="side-name">Chess Piece Geometry</span>
+                        <span class="piece-count"
+                            >32+ Piece Sets Available</span
+                        >
+                        <div class="piece-search">
+                            <span class="material-symbols-outlined"
+                                >search</span
+                            >
+                            <input
+                                type="search"
+                                id="piece-search"
+                                placeholder="Filter 32+ piece sets..."
+                            />
+                        </div>
+                    </div>
+                    <div class="piece-grid" id="piece-grid"></div>
+                </div>
+
+                <div class="notation-settings">
+                    <div class="setting-row">
+                        <div>
+                            <span class="setting-name">Show Coordinates</span>
+                            <small>Display ranks 1-8 and files a-h</small>
+                        </div>
+                        <button
+                            type="button"
+                            class="toggle active"
+                            id="toggle-coordinates"
+                            aria-label="Toggle coordinates"
+                        >
+                            <span></span>
+                        </button>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <span class="setting-name"
+                                >Coordinate Placement</span
+                            >
+                            <small>Position relative to board edges</small>
+                        </div>
+                        <div class="segmented">
+                            <button
+                                type="button"
+                                class="active"
+                                data-placement="inside"
+                            >
+                                Inside
+                            </button>
+                            <button type="button" data-placement="outside">
+                                Outside
+                            </button>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <span class="setting-name">Piece Move Control</span>
+                            <small>
+                                Choose how pieces move; click mode does not
+                                enforce legal moves
+                            </small>
+                        </div>
+                        <div class="segmented">
+                            <button type="button" data-move-input="drag">
+                                Drag
+                            </button>
+                            <button type="button" data-move-input="click">
+                                Click twice
+                            </button>
+                            <button
+                                type="button"
+                                class="active"
+                                data-move-input="both"
+                            >
+                                Both
+                            </button>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <span class="setting-name"
+                                >Move Selection Color</span
+                            >
+                            <small
+                                >Shared by click selection and dragging</small
+                            >
+                        </div>
+                        <label class="move-selection-color-control">
+                            <input
+                                type="color"
+                                id="move-selection-color"
+                                value="#ffff00"
+                                aria-label="Move selection highlight color"
+                            />
+                            <output id="move-selection-color-value"
+                                >#FFFF00</output
+                            >
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <span class="setting-name"
+                                >Move Selection Opacity</span
+                            >
+                            <small
+                                >Adjust the transparency of the shared
+                                highlight</small
+                            >
+                        </div>
+                        <label class="move-selection-opacity-control">
+                            <input
+                                type="range"
+                                id="move-selection-opacity"
+                                min="0"
+                                max="100"
+                                step="1"
+                                value="100"
+                                aria-label="Move selection highlight opacity"
+                            />
+                            <output id="move-selection-opacity-value"
+                                >100%</output
+                            >
+                        </label>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <span class="setting-name"
+                                >Move Selection Style</span
+                            >
+                            <small
+                                >Use the same highlight style for both
+                                controls</small
+                            >
+                        </div>
+                        <div class="segmented">
+                            <button
+                                type="button"
+                                class="active"
+                                data-move-selection-style="outline"
+                            >
+                                Outline
+                            </button>
+                            <button
+                                type="button"
+                                data-move-selection-style="glow"
+                            >
+                                Glow
+                            </button>
+                            <button
+                                type="button"
+                                data-move-selection-style="fill"
+                            >
+                                Fill
+                            </button>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <span class="setting-name"
+                                >Board Perspective &amp; Orientation</span
+                            >
+                            <small
+                                >Default view when loading games or FEN
+                                positions</small
+                            >
+                        </div>
+                        <div class="orientation-options">
+                            <button
+                                type="button"
+                                class="active"
+                                data-orientation="bottom"
+                            >
+                                White on Bottom
+                            </button>
+                            <button type="button" data-orientation="auto">
+                                Auto-Detect My Username
+                            </button>
+                            <button type="button" data-orientation="top">
+                                Black on Bottom
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="username-settings">
+                    <div class="username-heading">
+                        <div>
+                            <span class="setting-name"
+                                >My Chess Platform Usernames (Auto-Bottom)</span
+                            >
+                            <small
+                                >Games containing your username will be rotated
+                                to put you at the bottom</small
+                            >
+                        </div>
+                        <button type="button" class="add-alias" id="add-alias">
+                            + Add Alias
+                        </button>
+                    </div>
+                    <div class="alias-grid">
+                        <label
+                            ><span>GM Chess.com</span
+                            ><input type="text" value="GM_Lens_Official"
+                        /></label>
+                        <label
+                            ><span>Chess.com Username</span
+                            ><input type="text" value="Chess.com Username"
+                        /></label>
+                        <label
+                            ><span>Additional / FIDE Name</span
+                            ><input type="text" value="e.g. Carlsen, M."
+                        /></label>
+                        <label
+                            ><span>Lichess Username</span
+                            ><input type="text" value="LensMaster99"
+                        /></label>
+                    </div>
+                </div>
+            </div>
+            <!--board_Visual_customization-->
+
+            <div class="tactical-card card">
+                <div class="top tactical-heading">
+                    <div class="info-side">
+                        <div class="icon">
+                            <span class="material-symbols-outlined"
+                                >near_me</span
+                            >
+                        </div>
+                        <div class="info">
+                            <h2 class="title">
+                                Tactical Arrows &amp; Highlights
+                            </h2>
+                            <p class="descrption">
+                                Telemetry vectors, threat halos, and move badges
+                            </p>
+                        </div>
+                    </div>
+                    <div class="padge"><span>STAGE-02</span></div>
+                </div>
+                <div class="tactical-controls">
+                    <div class="arrow-render">
+                        <span class="side-name">Arrow Render Style</span>
+                        <div class="segmented" id="arrow-style">
+                            <button
+                                type="button"
+                                class="active"
+                                data-arrow-style="solid"
+                            >
+                                Fill (Solid)
+                            </button>
+                            <button type="button" data-arrow-style="outline">
+                                Outline
+                            </button>
+                            <button type="button" data-arrow-style="glow">
+                                Neon Glow
+                            </button>
+                        </div>
+                    </div>
+                    <div class="engine-lines">
+                        <span class="side-name">Secondary Engine Lines</span>
+                        <div class="switch-line">
+                            <span
+                                ><i class="blue-dot"></i> Blue multi-PV
+                                suggestion vectors</span
+                            >
+                            <button
+                                type="button"
+                                class="toggle active"
+                                id="toggle-multi-pv"
+                                aria-label="Toggle multi-PV"
+                            >
+                                <span></span>
+                            </button>
+                        </div>
+                        <div class="switch-line">
+                            <span
+                                ><i class="red-dot"></i> Animated danger pulse
+                                on tactical blunders</span
+                            >
+                            <button
+                                type="button"
+                                class="toggle"
+                                id="toggle-blunder-pulse"
+                                aria-label="Toggle blunder pulse"
+                            >
+                                <span></span>
+                            </button>
+                        </div>
+                    </div>
+                    <label class="range-setting">
+                        <span
+                            >Arrow Thickness
+                            <output id="arrow-thickness-value"
+                                >16 px</output
+                            ></span
+                        >
+                        <input
+                            type="range"
+                            id="arrow-thickness"
+                            min="4"
+                            max="28"
+                            value="16"
+                        />
+                    </label>
+                    <label class="range-setting">
+                        <span
+                            >Opacity Intensity
+                            <output id="arrow-opacity-value">90%</output></span
+                        >
+                        <input
+                            type="range"
+                            id="arrow-opacity"
+                            min="10"
+                            max="100"
+                            value="90"
+                        />
+                    </label>
+                    <label class="range-setting">
+                        <span
+                            >Circle Radius
+                            <output id="circle-radius-value"
+                                >12 px</output
+                            ></span
+                        >
+                        <input
+                            type="range"
+                            id="circle-radius"
+                            min="6"
+                            max="24"
+                            value="12"
+                        />
+                    </label>
+                </div>
+                <div class="arrow-palette">
+                    <span class="side-name">Custom Tactical Arrow Palette</span>
+                    <small>4 Users + 1 Engine Vector</small>
+                    <div class="palette-grid">
+                        <label
+                            ><input type="color" value="#10B981" /><span
+                                >Primary Arrow (Color 1)</span
+                            ><output>#10B981</output></label
+                        >
+                        <label
+                            ><input type="color" value="#0EA5E9" /><span
+                                >Secondary Arrow (Color 2)</span
+                            ><output>#0EA5E9</output></label
+                        >
+                        <label
+                            ><input type="color" value="#EF4444" /><span
+                                >Threat / Blunder (Color 3)</span
+                            ><output>#EF4444</output></label
+                        >
+                        <label
+                            ><input type="color" value="#F59E0B" /><span
+                                >Custom Tactical (Color 4)</span
+                            ><output>#F59E0B</output></label
+                        >
+                        <label class="engine-color"
+                            ><input type="color" value="#3B82F6" /><span
+                                >Move Suggestion Arrow (Dedicated Engine)</span
+                            ><output>#3B82F6</output></label
+                        >
+                    </div>
+                </div>
+
+                <div class="square-highlight-settings">
+                    <div class="highlight-heading">
+                        <div>
+                            <span class="side-name"
+                                >Tactical Square Highlights &amp; Circle
+                                Colors</span
+                            >
+                            <small
+                                >Choose the visual style used for tactical
+                                target rings</small
+                            >
+                        </div>
+                    </div>
+                    <div
+                        class="highlight-style-options"
+                        id="highlight-style-options"
+                    >
+                        <button
+                            type="button"
+                            class="active"
+                            data-highlight-style="rings"
+                        >
+                            <span class="radio-dot"></span>
+                            <span>Target Rings</span>
+                        </button>
+                        <button type="button" data-highlight-style="radial">
+                            <span class="radio-dot"></span>
+                            <span>Threat Radial Glow</span>
+                        </button>
+                        <button type="button" data-highlight-style="outpost">
+                            <span class="radio-dot"></span>
+                            <span>Outpost Overlay</span>
+                        </button>
+                    </div>
+                    <div class="highlight-palette-grid">
+                        <label>
+                            <input
+                                type="color"
+                                value="#10B981"
+                                data-circle-key="target"
+                            />
+                            <span>Target Rings Circle</span>
+                            <output>#10B981</output>
+                        </label>
+                        <label>
+                            <input
+                                type="color"
+                                value="#EF4444"
+                                data-circle-key="threat"
+                            />
+                            <span>Threat / Danger Circle</span>
+                            <output>#EF4444</output>
+                        </label>
+                        <label>
+                            <input
+                                type="color"
+                                value="#0EA5E9"
+                                data-circle-key="outpost"
+                            />
+                            <span>Outpost / Control Circle</span>
+                            <output>#0EA5E9</output>
+                        </label>
+                        <label>
+                            <input
+                                type="color"
+                                value="#F59E0B"
+                                data-circle-key="custom"
+                            />
+                            <span>Custom Highlight Circle</span>
+                            <output>#F59E0B</output>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="move-badges-settings">
+                    <div class="badges-heading">
+                        <div>
+                            <span class="side-name"
+                                >Move Classification Badges</span
+                            >
+                            <small
+                                >Display tactical assessment icons on analyzed
+                                moves</small
+                            >
+                        </div>
+                    </div>
+                    <div class="move-badge-grid">
+                        <span class="move-badge brilliant"
+                            ><b>!!</b> Brilliant</span
+                        >
+                        <span class="move-badge great"><b>!</b> Great</span>
+                        <span class="move-badge best"><b>★</b> Best</span>
+                        <span class="move-badge excellent"
+                            ><b>!</b> Excellent</span
+                        >
+                        <span class="move-badge good"><b>✓</b> Good</span>
+                        <span class="move-badge inaccuracy"
+                            ><b>?!</b> Inaccuracy</span
+                        >
+                        <span class="move-badge mistake"><b>?</b> Mistake</span>
+                        <span class="move-badge blunder"
+                            ><b>??</b> Blunder</span
+                        >
+                        <span class="move-badge miss"><b>✖</b> Miss</span>
+                        <span class="move-badge book"><b>📖</b> Book</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="engine-performance-card card settings-section-card">
+                <div class="top">
+                    <div class="info-side">
+                        <div class="icon">
+                            <span class="material-symbols-outlined"
+                                >neurology</span
+                            >
+                        </div>
+                        <div class="info">
+                            <h2 class="title">
+                                Engine &amp; Performance (Stockfish 16.1 NNUE)
+                            </h2>
+                            <p class="descrption">
+                                Multi-threading, hash table allocation, and
+                                cloud offloading
+                            </p>
+                        </div>
+                    </div>
+                    <div class="padge"><span>STAGE-03</span></div>
+                </div>
+                <div class="engine-depth-box">
+                    <div class="engine-depth-heading">
+                        <div>
+                            <span class="setting-name"
+                                >Default Calculation Depth</span
+                            >
+                            <small
+                                >Target evaluation horizon per position</small
+                            >
+                        </div>
+                        <div class="engine-depth-values">
+                            <output id="depth-pill">32 Depth</output>
+                            <small>~ 4.8M nps</small>
+                        </div>
+                    </div>
+                    <input
+                        type="range"
+                        id="slider-depth"
+                        min="18"
+                        max="60"
+                        value="32"
+                    />
+                    <div class="engine-depth-scale">
+                        <span>18 (Rapid Blitz)</span>
+                        <span>32 (Master Precision)</span>
+                        <span>60 (Cloud Deep Search)</span>
+                    </div>
+                </div>
+                <div class="engine-allocation-grid">
+                    <div class="multi-pv-box">
+                        <span class="setting-name"
+                            >Multi-PV Evaluation Lines</span
+                        >
+                        <small>Simultaneous move candidate trees</small>
+                        <div class="line-options" id="engine-lines">
+                            <button type="button" data-lines="1">1 Line</button>
+                            <button type="button" data-lines="2">
+                                2 Lines
+                            </button>
+                            <button type="button" class="active" data-lines="3">
+                                3 Lines
+                            </button>
+                            <button type="button" data-lines="5">
+                                5 Lines
+                            </button>
+                        </div>
+                    </div>
+                    <div class="cpu-allocation-box">
+                        <span class="setting-name">CPU Thread Allocation</span>
+                        <small>Logical processing cores for WASM engine</small>
+                        <div class="thread-counter">
+                            <button
+                                type="button"
+                                id="cpu-thread-minus"
+                                aria-label="Decrease CPU threads"
+                            >
+                                -
+                            </button>
+                            <span id="cpu-thread-value">8 Cores</span>
+                            <small>(of 16 detected)</small>
+                            <button
+                                type="button"
+                                id="cpu-thread-plus"
+                                aria-label="Increase CPU threads"
+                            >
+                                +
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="hash-memory-grid">
+                    <div class="hash-box">
+                        <span>Hash Memory Buffer</span>
+                        <small>Transposition table allocation</small>
+                        <select id="hash-memory">
+                            <option>1024 MB (1 GB)</option>
+                            <option>2048 MB (2 GB)</option>
+                            <option selected>4096 MB (4 GB)</option>
+                            <option>8192 MB (8 GB)</option>
+                        </select>
+                    </div>
+                    <div class="cloud-box">
+                        <div>
+                            <span>Cloud Engine Booster</span>
+                            <small>Auto-request 60 Depth in endgames</small>
+                        </div>
+                        <button
+                            type="button"
+                            class="toggle active"
+                            id="toggle-cloud-booster"
+                            aria-label="Toggle cloud engine booster"
+                        >
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notation-card card settings-section-card">
+                <div class="top">
+                    <div class="info-side">
+                        <div class="icon">
+                            <span class="material-symbols-outlined"
+                                >list_alt</span
+                            >
+                        </div>
+                        <div class="info">
+                            <h2 class="title">
+                                Notation &amp; Telemetry Rules
+                            </h2>
+                            <p class="descrption">
+                                Algebraic formatting, eval bar units, and
+                                auditory cues
+                            </p>
+                        </div>
+                    </div>
+                    <div class="padge"><span>STAGE-04</span></div>
+                </div>
+                <div class="notation-grid">
+                    <div>
+                        <span class="setting-name">Move Notation Format</span>
+                        <small>Syntax style for PGN game trees</small>
+                        <label class="notation-option active"
+                            ><input
+                                type="radio"
+                                name="notation-format"
+                                checked
+                            /><span>Standard Algebraic (SAN)</span
+                            ><small>Nf3, exd5, O-O</small></label
+                        >
+                        <label class="notation-option"
+                            ><input type="radio" name="notation-format" /><span
+                                >Long Algebraic (LAN)</span
+                            ><small>g1f3, e4d5</small></label
+                        >
+                    </div>
+                    <div>
+                        <span class="setting-name">Evaluation Bar Metric</span>
+                        <small>Advantage calculation unit</small>
+                        <label class="notation-option active"
+                            ><input
+                                type="radio"
+                                name="evaluation-format"
+                                checked
+                            /><span>Centipawn Score</span
+                            ><small>+0.82 cp</small></label
+                        >
+                        <label class="notation-option"
+                            ><input
+                                type="radio"
+                                name="evaluation-format"
+                            /><span>Win Percentage Chance</span
+                            ><small>56.4%</small></label
+                        >
+                    </div>
+                </div>
+                <div class="resource-checks">
+                    <span class="resource-checks-title"
+                        >Acoustic &amp; Haptic Cues</span
+                    >
+                    <label
+                        ><input type="checkbox" checked /><span
+                            >Move Sounds</span
+                        ></label
+                    >
+                    <label
+                        ><input type="checkbox" checked /><span
+                            >Check Alert Chime</span
+                        ></label
+                    >
+                    <label
+                        ><input type="checkbox" checked /><span
+                            >Blunder Acoustic Cue</span
+                        ></label
+                    >
+                </div>
+            </div>
+
+            <div class="archive-card card settings-section-card">
+                <div class="top">
+                    <div class="info-side">
+                        <div class="icon">
+                            <span class="material-symbols-outlined"
+                                >inventory_2</span
+                            >
+                        </div>
+                        <div class="info">
+                            <h2 class="title">
+                                Game Archive &amp; PGN Storage
+                            </h2>
+                            <p class="descrption">
+                                Local IndexedDB caching, cloud sync, and PGN
+                                export
+                            </p>
+                        </div>
+                    </div>
+                    <div class="padge"><span>STAGE-05</span></div>
+                </div>
+                <div class="archive-toggle-grid">
+                    <div class="switch-line">
+                        <span
+                            >Grandmaster Cloud Sync
+                            <small
+                                >Real-time backup for cloud profile</small
+                            ></span
+                        ><button type="button" class="toggle active">
+                            <span></span>
+                        </button>
+                    </div>
+                    <div class="switch-line">
+                        <span
+                            >Automatic PGN Ingestion
+                            <small>Auto-archive imported games</small></span
+                        ><button type="button" class="toggle active">
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="archive-actions">
+                    <div class="archive-cache-info">
+                        <span class="archive-db-icon material-symbols-outlined"
+                            >database</span
+                        >
+                        <div>
+                            <span
+                                >14 Saved Game Analyses
+                                <b>4.2 MB cached locally</b></span
+                            >
+                            <small
+                                >Last automated snapshot recorded 18 minutes
+                                ago</small
+                            >
+                        </div>
+                    </div>
+                    <button type="button" id="export-pgn">
+                        <span class="material-symbols-outlined"
+                            >file_download</span
+                        >Export All (.PGN)
+                    </button>
+                    <button type="button" id="clear-cache" class="clear-cache">
+                        <span class="material-symbols-outlined"
+                            >delete_sweep</span
+                        >Clear Cache
+                    </button>
+                </div>
+            </div>
+
+            <div class="integrations-card card settings-section-card">
+                <div class="top">
+                    <div class="info-side">
+                        <div class="icon">
+                            <span class="material-symbols-outlined"
+                                >person</span
+                            >
+                        </div>
+                        <div class="info">
+                            <h2 class="title">
+                                Lichess Integration &amp; Online Data
+                            </h2>
+                            <p class="descrption">
+                                API authentication, opening explorer, and live
+                                database telemetry
+                            </p>
+                        </div>
+                    </div>
+                    <div class="padge"><span>STAGE-06</span></div>
+                </div>
+                <div class="integration-row">
+                    <div class="integration-description">
+                        <span class="setting-name">Lichess API Token</span>
+                        <small
+                            >Personal access token for cloud studies, game
+                            imports, and explorer rate limits</small
+                        >
+                    </div>
+                    <div class="integration-controls">
+                        <span class="lichess-status" id="lichess-status-badge"
+                            ><i></i>Connected</span
+                        >
+                        <div class="lichess-token-control">
+                            <input
+                                type="password"
+                                id="lichess-token"
+                                placeholder="Enter your Lichess API token"
+                                aria-label="Lichess API token"
+                            />
+                            <button
+                                type="button"
+                                id="toggle-token-vis"
+                                aria-label="Show or hide token"
+                            >
+                                <span
+                                    class="material-symbols-outlined"
+                                    id="token-vis-icon"
+                                    >visibility</span
+                                >
+                            </button>
+                        </div>
+                        <button
+                            type="button"
+                            class="add-alias verify-token"
+                            id="connect-lichess"
+                        >
+                            Verify Token
+                        </button>
+                    </div>
+                </div>
+                <div class="online-data-heading">
+                    Online Data &amp; Opening Info
+                </div>
+                <div class="integration-toggle-grid">
+                    <div class="switch-line">
+                        <span
+                            ><b>Enable Online Opening Explorer</b
+                            ><small
+                                >Fetch opening names, ECO codes, and move
+                                frequencies from the internet</small
+                            ></span
+                        ><button type="button" class="toggle active">
+                            <span></span>
+                        </button>
+                    </div>
+                    <div class="switch-line">
+                        <span
+                            ><b>Fetch Masters &amp; Lichess Database Stats</b
+                            ><small
+                                >Show win/draw/loss percentages online</small
+                            ></span
+                        ><button type="button" class="toggle active">
+                            <span></span>
+                        </button>
+                    </div>
+                    <div class="switch-line">
+                        <span
+                            ><b>Online Cloud Evaluation &amp; Player Profiles</b
+                            ><small
+                                >Fetch ratings and cloud analysis when
+                                available</small
+                            ></span
+                        ><button type="button" class="toggle active">
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--style-setting-->
+        <div class="detailes-side">
+            <div class="veiw card">
+                <div class="top">
+                    <div class="title">
+                        <span class="green-point"></span>
+                        Live Visual Preview
+                    </div>
+                    <div class="reltime-veiw">
+                        <span class="material-symbols-outlined text-[14px]"
+                            >visibility</span
+                        >
+                        <span>Real-Time Sync</span>
+                    </div>
+                </div>
+                <!--top-->
+                <div class="bord">
+                    <div id="board_wrapper" class="board-container">
+                        <canvas
+                            id="annotation_canvas"
+                            width="390"
+                            height="390"
+                        ></canvas>
+                        <canvas
+                            id="logic-moves-canvas"
+                            width="390"
+                            height="390"
+                        ></canvas>
+                        <div id="board"></div>
+                    </div>
+                    <!--board_wrapper-->
+                </div>
+                <!--bord-->
+
+                <div class="engein-detailes">
+                    <div class="engine-name">
+                        <span class="material-symbols-outlined">speed</span>
+                        <span>Stockfish 16.1</span>
+                    </div>
+                    <!--engein-name-->
+                    <div class="engein-settings-view">
+                        <span class="preference">+1.48 cp</span>
+                        <span class="research-depth">Depth 32/32</span>
+                    </div>
+                </div>
+                <!--engein-detailes-->
+
+                <div class="eval-bar">
+                    <div class="info">
+                        <span>White Adv. (68%)</span>
+                        <span>Black (32%)</span>
+                    </div>
+                    <!--info-->
+                    <div class="bar">
+                        <div class="white-bar" style="width: 68%"></div>
+                    </div>
+                    <!--bar-->
+                </div>
+                <!--eval-bar-->
+
+                <div class="controll">
+                    <span class="name"> Quick Perspective: </span>
+
+                    <div class="btns">
+                        <button
+                            id="btn-flip"
+                            class="btn-flip"
+                            title="flip board"
+                        >
+                            <span class="material-symbols-outlined"
+                                >swap_vert</span
+                            >
+                        </button>
+                        <button
+                            id="btn-clear-layers"
+                            class="btn-flip"
+                            title="clear layers"
+                        >
+                            <span class="material-symbols-outlined"
+                                >layers_clear</span
+                            >
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!--view card-->
+            <div class="engine-spec-card card">
+                <span class="engine-spec-title">Current Engine Spec</span>
+                <div class="engine-spec-grid">
+                    <div>
+                        <small>NNUE Net:</small
+                        ><span>nn-b1a57ed54577.nnue</span>
+                    </div>
+                    <div>
+                        <small>Memory Allocation:</small
+                        ><span class="green">4096 MB Hash</span>
+                    </div>
+                    <div>
+                        <small>Evaluation Algorithm:</small
+                        ><span>Alpha-Beta + Quiescence</span>
+                    </div>
+                    <div>
+                        <small>Syzygy Tablebases:</small
+                        ><span class="green">6-Men Endgame Loaded</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--details side-->
+    </div>
+</main>
+{% endblock %} {% block page_js %}
+<script src="{{ url_for('static', filename='js/bord-arrows.js') }}"></script>
+<script src="{{ url_for('static', filename='js/logic-moves.js') }}"></script>
+<script src="{{ url_for('static', filename='js/serch.js') }}"></script>
+<script src="{{ url_for('static', filename='js/menu_activity.js') }}"></script>
+<script src="{{ url_for('static', filename='js/style_and_preformans.js') }}"></script>
+<script src="{{ url_for('static', filename='js/setting.js') }}"></script>
+{% endblock %}

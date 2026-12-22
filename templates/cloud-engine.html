@@ -1,0 +1,300 @@
+{% extends "base.html" %} {% block title %} Cloud Engine Power | GrandMasterLens
+{% endblock %} {% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/cloud-engine.css') }}" />
+{% endblock %} {% block content %}
+<main class="cloud-engine-main">
+    <div class="cloud-engine-page">
+        <section class="cloud-page-header">
+            <div class="cloud-page-heading">
+                <div class="cloud-title-line">
+                    <h1>Cloud Engine Power &amp; Storage</h1>
+                    <span class="cloud-status-pill">
+                        <span class="cloud-status-dot"></span>
+                        <span id="cluster-status"></span>
+                    </span>
+                </div>
+                <p id="cluster-description"></p>
+            </div>
+            <div class="cloud-header-actions">
+                <button
+                    class="cloud-button"
+                    type="button"
+                    data-cloud-action="sync"
+                >
+                    <span class="material-symbols-outlined">sync</span>
+                    Sync Local Cache
+                </button>
+                <button
+                    class="cloud-button cloud-button-primary"
+                    type="button"
+                    data-cloud-action="scan"
+                >
+                    <span class="material-symbols-outlined">bolt</span>
+                    Run Deep Cloud Scan
+                </button>
+            </div>
+        </section>
+
+        <section class="cloud-metrics-grid" aria-label="Cloud metrics">
+            <article class="cloud-card cloud-metric-card">
+                <div class="cloud-card-heading">
+                    <div>
+                        <span class="cloud-card-label">Active Engine Node</span>
+                        <h2 id="engine-name"></h2>
+                    </div>
+                    <span class="cloud-card-icon cloud-icon-primary">
+                        <span class="material-symbols-outlined">dns</span>
+                    </span>
+                </div>
+                <div class="cloud-metric-list">
+                    <div>
+                        <span>Network</span>
+                        <code id="engine-network"></code>
+                    </div>
+                    <div>
+                        <span>Target Depth</span>
+                        <strong
+                            class="cloud-primary-text"
+                            id="engine-target-depth"
+                        ></strong>
+                    </div>
+                    <div>
+                        <span>Compute Speed</span>
+                        <strong id="engine-speed"></strong>
+                    </div>
+                    <div>
+                        <span>Hardware</span>
+                        <span id="engine-hardware"></span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cloud-card cloud-metric-card">
+                <div class="cloud-card-heading">
+                    <div>
+                        <span class="cloud-card-label"
+                            >Cloud Analysis Quota</span
+                        >
+                        <h2 class="cloud-metric-value">
+                            <span id="quota-used"></span>
+                            <span class="cloud-metric-divider">/</span>
+                            <span id="quota-limit"></span>
+                            <small id="quota-unit"></small>
+                        </h2>
+                    </div>
+                    <span class="cloud-card-icon cloud-icon-secondary">
+                        <span class="material-symbols-outlined">speed</span>
+                    </span>
+                </div>
+                <div class="cloud-progress-area">
+                    <div class="cloud-progress-label">
+                        <span>Monthly Usage</span>
+                        <strong
+                            class="cloud-secondary-text"
+                            id="quota-percent"
+                        ></strong>
+                    </div>
+                    <div
+                        class="cloud-progress-track"
+                        role="progressbar"
+                        aria-label="Monthly cloud analysis usage"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        id="quota-progress"
+                    >
+                        <span></span>
+                    </div>
+                    <div class="cloud-metric-list cloud-metric-list-single">
+                        <div>
+                            <span>Avg. Scan Time</span>
+                            <strong id="quota-scan-time"></strong>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cloud-card cloud-metric-card">
+                <div class="cloud-card-heading">
+                    <div>
+                        <span class="cloud-card-label"
+                            >Storage &amp; Cache Utilization</span
+                        >
+                        <h2 class="cloud-metric-value">
+                            <span id="storage-total"></span>
+                            <small>Total</small>
+                        </h2>
+                    </div>
+                    <span class="cloud-card-icon cloud-icon-tertiary">
+                        <span class="material-symbols-outlined">database</span>
+                    </span>
+                </div>
+                <div class="cloud-metric-list">
+                    <div>
+                        <span>Local IndexedDB</span>
+                        <strong id="storage-local"></strong>
+                    </div>
+                    <div>
+                        <span>Cloud PGN/Eval Archive</span>
+                        <strong id="storage-cloud"></strong>
+                    </div>
+                    <div>
+                        <span>Cached Assets</span>
+                        <strong
+                            class="cloud-primary-text"
+                            id="storage-assets"
+                        ></strong>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="cloud-card cloud-controls-card">
+            <div class="cloud-section-heading">
+                <div class="cloud-section-title">
+                    <span class="material-symbols-outlined">tune</span>
+                    <h2>Cloud Engine Configuration &amp; Power Controls</h2>
+                </div>
+                <span class="cloud-muted-label"
+                    >Configuration preview · UI only</span
+                >
+            </div>
+
+            <div class="cloud-controls-grid">
+                <div class="cloud-control-stack">
+                    <div class="cloud-control-panel">
+                        <div class="cloud-control-heading">
+                            <label for="depth-slider">Target Cloud Depth</label>
+                            <output
+                                class="cloud-depth-output"
+                                id="depth-value"
+                                for="depth-slider"
+                            ></output>
+                        </div>
+                        <input
+                            id="depth-slider"
+                            type="range"
+                            min="0"
+                            max="100"
+                            value="0"
+                        />
+                        <div class="cloud-range-labels" id="depth-labels"></div>
+                    </div>
+
+                    <div class="cloud-control-panel">
+                        <div class="cloud-control-heading">
+                            <span>Multi-PV Lines</span>
+                            <small>Principal Variations</small>
+                        </div>
+                        <div
+                            class="cloud-segmented-control"
+                            id="multipv-group"
+                            role="group"
+                            aria-label="Multi-PV lines"
+                        ></div>
+                    </div>
+                </div>
+
+                <div class="cloud-control-stack">
+                    <div class="cloud-toggle-panel">
+                        <div>
+                            <strong id="syzygy-title"
+                                >Syzygy Endgame Tablebases</strong
+                            >
+                            <p id="syzygy-description"></p>
+                        </div>
+                        <button
+                            class="cloud-toggle"
+                            id="syzygy-toggle"
+                            type="button"
+                            role="switch"
+                            aria-labelledby="syzygy-title"
+                        >
+                            <span></span>
+                        </button>
+                    </div>
+                    <div class="cloud-toggle-panel">
+                        <div>
+                            <strong id="offload-title"
+                                >Auto-Offload Endgames</strong
+                            >
+                            <p id="offload-description"></p>
+                        </div>
+                        <button
+                            class="cloud-toggle"
+                            id="offload-toggle"
+                            type="button"
+                            role="switch"
+                            aria-labelledby="offload-title"
+                        >
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cloud-card cloud-games-card">
+            <div class="cloud-games-heading">
+                <div class="cloud-games-title">
+                    <span class="material-symbols-outlined">folder_zip</span>
+                    <div>
+                        <h2>Saved Games &amp; Cached Analysis Storage</h2>
+                        <p>
+                            Instant-load evaluated games without re-running
+                            engine depth
+                        </p>
+                    </div>
+                </div>
+                <span class="cloud-games-count" id="cached-games-count"></span>
+            </div>
+
+            <div class="cloud-table-scroll">
+                <table class="cloud-games-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Game / Players</th>
+                            <th scope="col">Opening (ECO)</th>
+                            <th scope="col">Engine Depth</th>
+                            <th scope="col">Storage Location</th>
+                            <th scope="col">Last Analyzed</th>
+                            <th class="cloud-actions-heading" scope="col">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="cached-games-body"></tbody>
+                </table>
+            </div>
+
+            <div class="cloud-table-footer">
+                <span id="cache-sync-status"></span>
+                <div class="cloud-footer-actions">
+                    <button
+                        class="cloud-button"
+                        type="button"
+                        data-cloud-action="export-games"
+                    >
+                        <span class="material-symbols-outlined">download</span>
+                        Export All (.PGN)
+                    </button>
+                    <button
+                        class="cloud-button cloud-button-danger"
+                        type="button"
+                        data-cloud-action="clear-cache"
+                    >
+                        <span class="material-symbols-outlined"
+                            >delete_sweep</span
+                        >
+                        Clear Local Cache
+                    </button>
+                </div>
+            </div>
+        </section>
+        <p class="cloud-feedback" id="cloud-feedback" aria-live="polite"></p>
+    </div>
+</main>
+{% endblock %} {% block page_js %}
+<script src="{{ url_for('static', filename='js/menu_activity.js') }}"></script>
+<script src="{{ url_for('static', filename='js/cloud-engine.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,260 @@
+{% extends "base.html" %} {% block title %} Eval Graph | GrandMasterLens {%
+endblock %} {% block page_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/eval-graph.css') }}" />
+{% endblock %} {% block content %}
+<main class="eval-main">
+    <div class="eval-page">
+        <section class="eval-game-header">
+            <div class="eval-game-meta">
+                <h1>
+                    Carlsen vs Nakamura
+                    <span>· B90 Sicilian Najdorf (42 Moves)</span>
+                </h1>
+                <span class="eval-result">1–0</span>
+                <span class="eval-engine-tag">
+                    <span class="material-symbols-outlined">neurology</span>
+                    Stockfish 16.1 NNUE · Depth 32
+                </span>
+            </div>
+            <div class="eval-header-actions">
+                <button
+                    class="eval-button eval-critical-button"
+                    id="jump-to-mistake"
+                    type="button"
+                    data-select-pivot="24"
+                >
+                    <span class="material-symbols-outlined">warning</span>
+                    Jump to Critical Mistake
+                </button>
+                <button class="eval-button" type="button">
+                    <span class="material-symbols-outlined">cloud_sync</span>
+                    Compare with Cloud Eval
+                </button>
+                <button class="eval-button" type="button">
+                    <span class="material-symbols-outlined">download</span>
+                    Export Eval Data (CSV/JSON)
+                </button>
+            </div>
+        </section>
+
+        <section class="eval-card eval-chart-card">
+            <div class="eval-section-heading eval-chart-heading">
+                <h2>Advantage &amp; Centipawn Evaluation Telemetry</h2>
+                <span class="eval-scale">Scale: +10.0 to −10.0</span>
+                <div class="eval-legend">
+                    <span>
+                        <i class="eval-legend-great"></i>
+                        Great / Best
+                    </span>
+                    <span>
+                        <i class="eval-legend-mistake"></i>
+                        Mistake
+                    </span>
+                    <span>
+                        <i class="eval-legend-blunder"></i>
+                        Blunder
+                    </span>
+                </div>
+            </div>
+
+            <div class="eval-chart">
+                <div class="eval-chart-plot">
+                    <canvas
+                        id="eval-chart-canvas"
+                        class="eval-chart-canvas"
+                        role="img"
+                        aria-label="Static evaluation graph across the game"
+                    ></canvas>
+                </div>
+                <div class="eval-phase-labels" aria-hidden="true">
+                    <span>Opening (1–12)</span>
+                    <span>Middlegame (13–29)</span>
+                    <span>Endgame (30–42)</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="eval-lower-grid">
+            <div class="eval-card eval-turning-points">
+                <div class="eval-section-heading">
+                    <h2>Critical Turning Points &amp; Swing Table</h2>
+                    <span>Sorted by Chronological Impact</span>
+                </div>
+                <div class="eval-table-scroll">
+                    <table class="eval-pivot-table">
+                        <thead>
+                            <tr>
+                                <th>Move</th>
+                                <th>Played Move</th>
+                                <th>Eval Before → After</th>
+                                <th>Swing</th>
+                                <th>Classification</th>
+                                <th class="eval-action-cell">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-pivot-move="14">
+                                <td>14</td>
+                                <td class="eval-move">14. Nd5!!</td>
+                                <td>+0.45 → +1.35</td>
+                                <td class="eval-good">+0.90</td>
+                                <td>
+                                    <span class="move-badge brilliant">
+                                        <span
+                                            class="icon icon-brilliant"
+                                            aria-hidden="true"
+                                        ></span>
+                                        Brilliant
+                                    </span>
+                                </td>
+                                <td class="eval-action-cell">
+                                    <button
+                                        type="button"
+                                        data-select-pivot="14"
+                                    >
+                                        View on Board →
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="eval-active-row" data-pivot-move="18">
+                                <td>18</td>
+                                <td class="eval-move">18. Bxf6!</td>
+                                <td>+0.90 → +2.85</td>
+                                <td class="eval-good">+1.95</td>
+                                <td>
+                                    <span class="move-badge great">
+                                        <span
+                                            class="icon icon-great"
+                                            aria-hidden="true"
+                                        ></span>
+                                        Great
+                                    </span>
+                                </td>
+                                <td class="eval-action-cell">
+                                    <button
+                                        type="button"
+                                        data-select-pivot="18"
+                                    >
+                                        Active on Board
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr data-pivot-move="24">
+                                <td>24</td>
+                                <td class="eval-move">24... Qe7?</td>
+                                <td>+2.40 → +4.10</td>
+                                <td class="eval-mistake">+1.70</td>
+                                <td>
+                                    <span class="move-badge mistake">
+                                        <span
+                                            class="icon icon-mistake"
+                                            aria-hidden="true"
+                                        ></span>
+                                        Mistake
+                                    </span>
+                                </td>
+                                <td class="eval-action-cell">
+                                    <button
+                                        type="button"
+                                        data-select-pivot="24"
+                                    >
+                                        View on Board →
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr data-pivot-move="31">
+                                <td>31</td>
+                                <td class="eval-move">31... Rxf3??</td>
+                                <td>+4.10 → +8.40</td>
+                                <td class="eval-blunder">+4.30</td>
+                                <td>
+                                    <span class="move-badge blunder">
+                                        <span
+                                            class="icon icon-blunder"
+                                            aria-hidden="true"
+                                        ></span>
+                                        Blunder
+                                    </span>
+                                </td>
+                                <td class="eval-action-cell">
+                                    <button
+                                        type="button"
+                                        data-select-pivot="31"
+                                    >
+                                        View on Board →
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="eval-card eval-preview-card">
+                <div class="eval-section-heading">
+                    <h2>Mini Board Preview</h2>
+                    <span class="eval-move-badge" id="board-move-badge"
+                        >18. Bxf6! (+2.85)</span
+                    >
+                </div>
+                <div class="eval-preview-layout">
+                    <div class="eval-bar" aria-label="Evaluation plus 2.8">
+                        <div class="eval-bar-black"></div>
+                        <div class="eval-bar-white"></div>
+                        <span>+2.8</span>
+                    </div>
+                    <div
+                        class="eval-board-frame"
+                        id="eval-board-wrapper"
+                        role="img"
+                        aria-label="Static sample chess position at move 18"
+                    >
+                        <canvas
+                            id="eval-logic-canvas"
+                            class="eval-board-canvas eval-logic-layer"
+                            aria-hidden="true"
+                        ></canvas>
+                        <div id="eval-mini-board"></div>
+                        <canvas
+                            id="eval-arrow-canvas"
+                            class="eval-board-canvas eval-arrow-layer"
+                            aria-hidden="true"
+                        ></canvas>
+                    </div>
+                    <div class="eval-summary">
+                        <div class="eval-summary-card">
+                            <h3>Phase Advantage</h3>
+                            <div>
+                                <span>Opening</span>
+                                <b>+0.45 avg</b>
+                            </div>
+                            <div>
+                                <span>Middlegame</span>
+                                <b class="eval-good">+2.85 peak</b>
+                            </div>
+                            <div>
+                                <span>Endgame</span>
+                                <b class="eval-good">+8.40 conv</b>
+                            </div>
+                        </div>
+                        <div class="eval-summary-card eval-acpl">
+                            <h3>ACPL (Centipawn Loss)</h3>
+                            <div>
+                                <b class="eval-good">White: 11.4</b>
+                                <b class="eval-blunder">Black: 34.8</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %} {% block page_js %}
+
+<script src="{{ url_for('static', filename='js/menu_activity.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bord-arrows.js') }}"></script>
+<script src="{{ url_for('static', filename='js/logic-moves.js') }}"></script>
+<script src="{{ url_for('static', filename='js/vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/eval-graph.js') }}"></script>
+{% endblock %}
