@@ -1,0 +1,870 @@
+.game-accuracy-main {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: auto;
+    background: #0f141c;
+    color: var(--title-text-color);
+}
+
+.game-accuracy-page {
+    --accuracy-surface: #171c24;
+    --accuracy-surface-low: #0f141c;
+    --accuracy-surface-high: #252a33;
+    --accuracy-border: #3c4a42;
+    --accuracy-text: #dee2ee;
+    --accuracy-muted: #bbcabf;
+    --accuracy-primary-soft: color-mix(in srgb, var(--main-color) 14%, transparent);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 20px;
+    color: var(--accuracy-text);
+    font-family: var(--main-font-family);
+}
+
+.accuracy-game-header,
+.accuracy-card {
+    min-width: 0;
+    border: 1px solid var(--accuracy-border);
+    border-radius: 12px;
+    background: var(--accuracy-surface);
+}
+
+.accuracy-game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
+    padding: 18px 20px;
+}
+
+.accuracy-game-details {
+    min-width: 0;
+}
+
+.accuracy-title-line,
+.accuracy-game-meta,
+.accuracy-header-actions,
+.accuracy-engine-tag,
+.accuracy-section-heading,
+.classification-count-heading,
+.phase-legend,
+.phase-legend span {
+    display: flex;
+    align-items: center;
+}
+
+.accuracy-title-line {
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.accuracy-title-line h1 {
+    margin: 0;
+    color: var(--accuracy-text);
+    font-size: clamp(16px, 1.8vw, 22px);
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.accuracy-title-line h1 span {
+    color: var(--accuracy-muted);
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+.accuracy-result {
+    padding: 4px 8px;
+    border: 1px solid var(--accuracy-border);
+    border-radius: 5px;
+    background: var(--accuracy-primary-soft);
+    color: var(--main-color);
+    font: 600 11px var(--sucand-font-family);
+    white-space: nowrap;
+}
+
+.accuracy-game-meta {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    color: var(--accuracy-muted);
+    font-size: 10px;
+}
+
+.accuracy-engine-tag {
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1px solid var(--accuracy-border);
+    border-radius: 5px;
+    background: var(--accuracy-surface-high);
+    color: var(--main-color);
+    font: 10px var(--sucand-font-family);
+    white-space: nowrap;
+}
+
+.accuracy-engine-tag i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--main-color);
+}
+
+.accuracy-header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.accuracy-button,
+.accuracy-review-button {
+    display: inline-flex;
+    min-height: 34px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid var(--accuracy-border);
+    border-radius: 6px;
+    background: var(--accuracy-surface-high);
+    color: var(--accuracy-text);
+    font: 600 10px var(--main-font-family);
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.accuracy-button .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.accuracy-button:hover,
+.accuracy-review-button:hover {
+    background: #30353e;
+}
+
+.accuracy-primary-button {
+    border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    background: var(--accuracy-primary-soft);
+    color: var(--main-color);
+}
+
+.accuracy-primary-button:hover {
+    background: color-mix(in srgb, var(--main-color) 22%, transparent);
+}
+
+.accuracy-player-grid,
+.accuracy-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.accuracy-player-card {
+    display: flex;
+    min-height: 190px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px;
+}
+
+.accuracy-player-details {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.accuracy-player-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.accuracy-side-marker {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    border: 1px solid var(--accuracy-border);
+    border-radius: 3px;
+}
+
+.accuracy-white-marker {
+    background: var(--accuracy-text);
+}
+
+.accuracy-black-marker {
+    background: var(--accuracy-surface-high);
+}
+
+.accuracy-player-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.accuracy-player-name h2 {
+    margin: 0;
+    color: var(--accuracy-text);
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.accuracy-player-name .player__badge {
+    position: relative;
+    display: inline-block;
+    width: 22px;
+    height: 16px;
+}
+
+.accuracy-player-name .player__badge::after {
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9px;
+}
+
+.accuracy-player-heading p {
+    margin: 3px 0 0;
+    color: var(--accuracy-muted);
+    font-size: 10px;
+}
+
+.accuracy-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(90px, 1fr));
+    gap: 10px;
+}
+
+.accuracy-stat {
+    display: flex;
+    min-height: 55px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 9px 11px;
+    border: 1px solid rgba(60, 74, 66, 0.6);
+    border-radius: 7px;
+    background: var(--accuracy-surface-low);
+}
+
+.accuracy-stat span {
+    color: var(--accuracy-muted);
+    font-size: 10px;
+}
+
+.accuracy-stat strong {
+    color: var(--accuracy-text);
+    font: 600 14px var(--sucand-font-family);
+}
+
+.accuracy-white-text {
+    color: var(--main-color) !important;
+}
+
+.accuracy-black-text {
+    color: var(--color-great) !important;
+}
+
+.accuracy-ring {
+    --accuracy-value: 0%;
+    --accuracy-color: var(--main-color);
+    --accuracy-track: var(--accuracy-surface-high);
+    position: relative;
+    display: grid;
+    width: 122px;
+    height: 122px;
+    flex: 0 0 122px;
+    place-items: center;
+    border-radius: 50%;
+    background: conic-gradient(
+        from -90deg,
+        var(--accuracy-color) 0 var(--accuracy-value),
+        var(--accuracy-track) var(--accuracy-value) 100%
+    );
+}
+
+.accuracy-ring::before {
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(60, 74, 66, 0.7);
+    border-radius: 50%;
+    background: var(--accuracy-surface);
+    content: "";
+}
+
+.accuracy-ring-black {
+    --accuracy-color: var(--color-great);
+}
+
+.accuracy-ring-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.accuracy-ring-value {
+    color: var(--accuracy-text);
+    font: 700 20px var(--sucand-font-family);
+}
+
+.accuracy-ring-content > span:last-child {
+    color: var(--accuracy-muted);
+    font-size: 9px;
+}
+
+.accuracy-section-heading {
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.accuracy-section-heading h2,
+.accuracy-preview-heading h2 {
+    margin: 0;
+    color: var(--accuracy-text);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.classification-card,
+.phase-accuracy-card {
+    padding: 18px 20px;
+}
+
+.classification-count-heading {
+    gap: 15px;
+    padding-right: 7px;
+    color: var(--accuracy-muted);
+    font: 9px var(--sucand-font-family);
+}
+
+.classification-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.classification-row {
+    display: grid;
+    min-height: 35px;
+    grid-template-columns: minmax(0, 1fr) 35px 35px;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(60, 74, 66, 0.42);
+}
+
+.classification-row:last-child {
+    border-bottom: 0;
+}
+
+.classification-label {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.classification-row .move-badge {
+    width: 23px;
+    min-width: 23px;
+    height: 23px;
+    min-height: 23px;
+    justify-content: center;
+    padding: 3px;
+    font-size: 9px;
+}
+
+.classification-row .move-badge .icon {
+    font-size: 10px;
+}
+
+.classification-name {
+    color: var(--accuracy-text);
+    font-size: 10px;
+}
+
+.classification-count {
+    color: var(--accuracy-text);
+    font: 10px var(--sucand-font-family);
+    text-align: center;
+}
+
+.classification-row .classification-count:nth-last-child(2) {
+    color: var(--main-color);
+}
+
+.classification-row .classification-count:last-child {
+    color: var(--color-great);
+}
+
+.phase-legend {
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--accuracy-muted);
+    font: 9px var(--sucand-font-family);
+}
+
+.phase-legend span {
+    gap: 5px;
+}
+
+.phase-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+.phase-legend-white {
+    background: var(--main-color);
+}
+
+.phase-legend-black {
+    background: var(--color-great);
+}
+
+.phase-list {
+    display: flex;
+    height: calc(100% - 28px);
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 16px;
+}
+
+.phase-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.phase-row-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--accuracy-text);
+    font-size: 10px;
+}
+
+.phase-row-heading small {
+    color: var(--accuracy-muted);
+    font: 9px var(--sucand-font-family);
+}
+
+.phase-row-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 10px var(--sucand-font-family);
+    white-space: nowrap;
+}
+
+.phase-row-heading > div > span {
+    color: var(--accuracy-muted);
+}
+
+.phase-row-heading b {
+    font-weight: 500;
+}
+
+.phase-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.phase-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--accuracy-surface-high);
+}
+
+.phase-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+}
+
+.phase-fill-white {
+    background: var(--main-color);
+}
+
+.phase-fill-black {
+    background: var(--color-great);
+}
+
+.accuracy-errors-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr);
+    align-items: stretch;
+    gap: 18px;
+}
+
+.errors-card,
+.accuracy-preview-card {
+    padding: 20px;
+}
+
+.errors-heading {
+    align-items: flex-start;
+}
+
+.errors-heading p {
+    margin: 4px 0 0;
+    color: var(--accuracy-muted);
+    font-size: 10px;
+}
+
+.error-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid var(--bg-blunder);
+    border-radius: 5px;
+    background: var(--bg-blunder);
+    color: var(--color-blunder);
+    font: 9px var(--sucand-font-family);
+    white-space: nowrap;
+}
+
+.error-count-badge .material-symbols-outlined {
+    font-size: 14px;
+}
+
+.accuracy-error-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.accuracy-error-row {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid rgba(60, 74, 66, 0.65);
+    border-radius: 8px;
+    background: var(--accuracy-surface-low);
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.accuracy-error-row:hover {
+    border-color: #86948a;
+}
+
+.accuracy-error-row.active {
+    border-color: color-mix(in srgb, var(--main-color) 60%, transparent);
+    background: var(--accuracy-surface-high);
+}
+
+.accuracy-error-details {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 11px;
+}
+
+.accuracy-error-details > div {
+    min-width: 0;
+}
+
+.error-classification-label {
+    display: flex;
+    min-width: 86px;
+    flex: 0 0 86px;
+    align-items: center;
+    gap: 6px;
+}
+
+.accuracy-error-details .move-badge {
+    width: 23px;
+    min-width: 23px;
+    height: 23px;
+    min-height: 23px;
+    justify-content: center;
+    padding: 3px;
+}
+
+.error-classification-name {
+    color: var(--accuracy-text);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.accuracy-error-details h3 {
+    margin: 0;
+    color: var(--accuracy-text);
+    font: 600 11px var(--sucand-font-family);
+}
+
+.accuracy-error-details h3 span {
+    margin-left: 3px;
+    color: var(--color-mistake);
+    font: 9px var(--main-font-family);
+}
+
+.accuracy-error-row[data-classification="blunder"]
+    .accuracy-error-details
+    h3
+    span {
+    color: var(--color-blunder);
+}
+
+.accuracy-error-details p {
+    margin: 5px 0 0;
+    color: var(--accuracy-muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.accuracy-error-details p b {
+    color: var(--main-color);
+    font: 9px var(--sucand-font-family);
+}
+
+.accuracy-error-details p i {
+    margin: 0 3px;
+    font-style: normal;
+}
+
+.accuracy-error-details p strong {
+    color: var(--color-blunder);
+    font: 9px var(--sucand-font-family);
+}
+
+.accuracy-review-button {
+    min-height: 30px;
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    font-size: 9px;
+}
+
+.accuracy-error-row.active .accuracy-review-button {
+    border-color: transparent;
+    background: var(--main-color);
+    color: var(--main-bg-text-color);
+}
+
+.accuracy-preview-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.accuracy-preview-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.accuracy-preview-heading h2 {
+    font-size: 13px;
+}
+
+.accuracy-preview-heading p {
+    margin: 4px 0 0;
+    color: var(--main-color);
+    font: 9px var(--sucand-font-family);
+}
+
+.preview-eval {
+    padding: 5px 7px;
+    border: 1px solid var(--accuracy-border);
+    border-radius: 5px;
+    background: var(--accuracy-surface-high);
+    color: var(--accuracy-muted);
+    font: 9px var(--sucand-font-family);
+    white-space: nowrap;
+}
+
+.accuracy-board-frame {
+    position: relative;
+    width: min(100%, 320px);
+    aspect-ratio: 1;
+    align-self: center;
+    overflow: hidden;
+    border: 1px solid var(--accuracy-border);
+    border-radius: 8px;
+    background: var(--accuracy-surface);
+}
+
+#accuracy-board {
+    width: 100%;
+    height: 100%;
+}
+
+.accuracy-board-frame .board-b72b1 {
+    width: 100% !important;
+}
+
+.accuracy-board-frame #accuracy-board {
+    position: relative;
+    z-index: 1;
+}
+
+.accuracy-board-frame .white-1e1d7 {
+    background-color: var(--board-light, #fafafa);
+}
+
+.accuracy-board-frame .black-3c85d {
+    background-color: var(--board-dark, #5a5959);
+}
+
+.accuracy-board-frame .notation-322f9 {
+    color: var(--accuracy-muted);
+    font: 8px var(--sucand-font-family);
+}
+
+.accuracy-board-frame .square-f3 {
+    background-color: var(--bg-blunder) !important;
+}
+
+.accuracy-board-frame img[class*="piece-"] {
+    z-index: 2;
+}
+
+.accuracy-board-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.accuracy-logic-layer {
+    z-index: 2;
+}
+
+.accuracy-arrow-layer {
+    z-index: 3;
+}
+
+.accuracy-preview-note {
+    margin: 0;
+    color: var(--accuracy-muted);
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.accuracy-preview-disclaimer {
+    margin: 0;
+    color: #86948a;
+    font-size: 9px;
+    text-align: center;
+}
+
+@media (max-width: 1320px) {
+    .accuracy-game-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .accuracy-header-actions {
+        justify-content: flex-start;
+    }
+
+    .accuracy-errors-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 960px) {
+    .accuracy-player-grid,
+    .accuracy-breakdown-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .phase-accuracy-card {
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-accuracy-page {
+        padding: 10px;
+    }
+
+    .accuracy-game-header,
+    .accuracy-player-card,
+    .classification-card,
+    .phase-accuracy-card,
+    .errors-card,
+    .accuracy-preview-card {
+        padding: 14px;
+    }
+
+    .accuracy-title-line h1 span {
+        display: block;
+        margin-top: 2px;
+    }
+
+    .accuracy-header-actions {
+        width: 100%;
+    }
+
+    .accuracy-button {
+        flex: 1 1 145px;
+    }
+
+    .accuracy-player-card {
+        gap: 10px;
+    }
+
+    .accuracy-player-name h2 {
+        font-size: 14px;
+    }
+
+    .accuracy-stat-grid {
+        grid-template-columns: repeat(2, minmax(75px, 1fr));
+    }
+
+    .accuracy-ring {
+        width: 96px;
+        height: 96px;
+        flex-basis: 96px;
+    }
+
+    .accuracy-ring::before {
+        inset: 7px;
+    }
+
+    .accuracy-ring-value {
+        font-size: 16px;
+    }
+
+    .accuracy-error-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .accuracy-review-button {
+        align-self: flex-end;
+    }
+
+    .errors-heading {
+        flex-direction: column;
+    }
+}

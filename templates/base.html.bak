@@ -1,0 +1,149 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>{% block title %}GrandMasterLens{% endblock %}</title>
+
+        <link rel="stylesheet" href="/css/chessboard-1.0.0.min.css" />
+        <link
+            rel="stylesheet"
+            href="/static/fonts/material-symbols/outlined.css"
+        />
+        <link rel="stylesheet" href="css/style.css" />
+
+        {% block page_css %}{% endblock %}
+
+        <script src="/js/jq/jquery-3.7.1.min.js"></script>
+        <script src="/js/chessbord/chessboard-1.0.0.min.js"></script>
+    </head>
+    <body>
+        {% block top_page %}{% endblock %}
+        <header>
+            <button class="menu-btn" id="menu-btn" type="button">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="left-header">
+                <div class="logo">
+                    <img src="static/images/logo.png" alt="Logo" />
+                    <span class="logo-text">GrandMasterLens</span>
+                    <p class="logo-subtext">Advanced Chess Analysis Platform</p>
+                </div>
+            </div>
+            <div class="line-h"></div>
+            <div class="engine">
+                <div class="green-point"></div>
+                <span class="engine-name"
+                    >Stokfish 16.1 NNUE
+                    <div class="depath">(Depth 28/40)</div></span
+                >
+            </div>
+            <div class="right-header">
+                <button type="button" class="import bg-green">
+                    <span class="material-symbols-outlined text-[18px]"
+                        >upload_file</span
+                    >
+                    import GAME (PGN)
+                </button>
+                <button type="button" class="export">
+                    <span class="material-symbols-outlined text-[18px]"
+                        >ios_share</span
+                    >
+                    Export
+                </button>
+                <button title="Reset Position" type="button" class="rest">
+                    <span class="material-symbols-outlined text-[18px]"
+                        >restart_alt</span
+                    >
+                    Reset
+                </button>
+                <button
+                    title="Board & Arrow Settings"
+                    type="button"
+                    class="setting"
+                >
+                    <span class="material-symbols-outlined text-[18px]"
+                        >tune</span
+                    >
+                </button>
+            </div>
+        </header>
+
+        <div class="space-hedder"></div>
+
+        <section class="containt">
+            <div class="menu">
+                <span class="menu-title">ANALYSIS TOOLS</span>
+                <ul class="list-menu">
+                    <li>
+                        <a href="board_game.html">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >sports_score</span
+                            >
+                            <span>Bord &amp; engin</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="opening-explorer.html">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >menu_book</span
+                            >
+                            <span>Opening Explorer</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="eval-graph.html">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >show_chart</span
+                            >
+                            <span>Eval Graph</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="game-accuracy.html">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >verified</span
+                            >
+                            <span>Game Accuracy &amp; Errors</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="cloud-engine.html" aria-current="page">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >cloud</span
+                            >
+                            <span>Cloud Engine Power</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="setting.html">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >palette</span
+                            >
+                            <span>Board &amp; Arrow Settings</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="engine-settings-panel">
+                    <div class="setting-item">
+                        <span class="setting-label">Multi-PV Lines</span>
+                        <span
+                            class="setting-value font-green"
+                            id="sidebar-multipv-value"
+                        ></span>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">Engine Threads</span>
+                        <span
+                            class="setting-value"
+                            id="sidebar-engine-resources"
+                        ></span>
+                    </div>
+                </div>
+            </div>
+
+            {% block content %}{% endblock %}
+        </section>
+        {% block page_js %}{% endblock %}
+    </body>
+</html>

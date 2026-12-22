@@ -1,0 +1,567 @@
+{% extends "base.html" %} {% block title %} Opening Explorer | GrandMasterLens
+{% endblock %} {% block page_css %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/opening-explorer.css') }}" />
+{% endblock %} {% block content %}
+
+<main>
+    <div class="opening-explorer-page">
+        <section class="oe-opening-header">
+            <div class="oe-opening-heading">
+                <div>
+                    <div class="oe-breadcrumb">
+                        <span>Analysis Tools</span>
+                        <span class="material-symbols-outlined"
+                            >chevron_right</span
+                        >
+                        <span>Opening Explorer</span>
+                    </div>
+                    <div class="oe-title-line">
+                        <span class="oe-eco">B90</span>
+                        <h1>Sicilian Defense: Najdorf Variation</h1>
+                    </div>
+                    <p class="oe-move-line">
+                        1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+                    </p>
+                </div>
+                <div class="oe-header-actions">
+                    <button class="oe-button" id="copy-fen-btn" type="button">
+                        <span class="material-symbols-outlined"
+                            >content_copy</span
+                        >
+                        <span id="copy-fen-label">Copy FEN</span>
+                    </button>
+                    <button
+                        class="oe-button"
+                        id="save-repertoire-btn"
+                        type="button"
+                        aria-pressed="false"
+                    >
+                        <span class="material-symbols-outlined"
+                            >bookmark_add</span
+                        >
+                        <span>Save to Repertoire</span>
+                    </button>
+                    <a
+                        class="oe-button oe-primary-button"
+                        href="board_game.html"
+                    >
+                        <span class="material-symbols-outlined">biotech</span>
+                        Open in Analysis
+                    </a>
+                </div>
+            </div>
+
+            <div class="oe-filter-row">
+                <div class="oe-database-tabs" role="tablist">
+                    <button
+                        class="oe-database-tab active"
+                        type="button"
+                        data-games="339,830"
+                        role="tab"
+                        aria-selected="true"
+                    >
+                        Masters Database
+                        <span>2.4M</span>
+                    </button>
+                    <button
+                        class="oe-database-tab"
+                        type="button"
+                        data-games="480M+"
+                        role="tab"
+                        aria-selected="false"
+                    >
+                        Lichess Online
+                        <span>480M+</span>
+                    </button>
+                    <button
+                        class="oe-database-tab"
+                        type="button"
+                        data-games="14"
+                        role="tab"
+                        aria-selected="false"
+                    >
+                        My Repertoire
+                    </button>
+                </div>
+                <div class="oe-filter-groups">
+                    <div class="oe-filter-group">
+                        <span class="oe-filter-label">Rating</span>
+                        <button class="oe-filter-pill" type="button">
+                            2200+
+                        </button>
+                        <button class="oe-filter-pill active" type="button">
+                            2500+ GM
+                        </button>
+                    </div>
+                    <span class="oe-filter-divider"></span>
+                    <div class="oe-filter-group">
+                        <span class="oe-filter-label">Time Control</span>
+                        <button class="oe-filter-pill active" type="button">
+                            Classical
+                        </button>
+                        <button class="oe-filter-pill" type="button">
+                            Rapid
+                        </button>
+                        <button class="oe-filter-pill" type="button">
+                            Blitz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="oe-workspace">
+            <div class="oe-left-column">
+                <section class="oe-card oe-board-card">
+                    <div class="oe-board-toolbar">
+                        <div class="oe-board-title">
+                            <span class="material-symbols-outlined"
+                                >grid_view</span
+                            >
+                            Opening Position
+                        </div>
+                        <span class="oe-position-status"
+                            ><span></span
+                            ><span id="opening-position-label"
+                                >Position 10</span
+                            ></span
+                        >
+                    </div>
+                    <div class="oe-board-layout">
+                        <div
+                            class="oe-evaluation"
+                            aria-label="Engine evaluation plus 0.35"
+                        >
+                            <div class="oe-eval-black"></div>
+                            <div class="oe-eval-white"></div>
+                            <span>+0.35</span>
+                        </div>
+                        <div class="oe-board-frame" id="opening-board-wrapper">
+                            <!-- These layers use the shared board annotation helpers. -->
+                            <canvas
+                                id="opening-logic-canvas"
+                                class="oe-board-canvas oe-logic-layer"
+                                aria-hidden="true"
+                            ></canvas>
+                            <div id="opening-board"></div>
+                            <canvas
+                                id="opening-arrow-canvas"
+                                class="oe-board-canvas oe-arrow-layer"
+                                aria-hidden="true"
+                            ></canvas>
+                        </div>
+                    </div>
+                    <div class="oe-board-controls">
+                        <div class="oe-playback-controls">
+                            <button
+                                type="button"
+                                data-move="first"
+                                aria-label="First candidate"
+                                title="First candidate"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >first_page</span
+                                >
+                            </button>
+                            <button
+                                type="button"
+                                data-move="previous"
+                                aria-label="Previous candidate"
+                                title="Previous candidate"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >chevron_left</span
+                                >
+                            </button>
+                            <button
+                                class="oe-play-button"
+                                id="play-candidates-btn"
+                                type="button"
+                                aria-label="Play candidate moves"
+                                title="Play candidates"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >play_arrow</span
+                                >
+                            </button>
+                            <button
+                                type="button"
+                                data-move="next"
+                                aria-label="Next candidate"
+                                title="Next candidate"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >chevron_right</span
+                                >
+                            </button>
+                            <button
+                                type="button"
+                                data-move="last"
+                                aria-label="Last candidate"
+                                title="Last candidate"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >last_page</span
+                                >
+                            </button>
+                        </div>
+                        <div class="oe-board-actions">
+                            <button
+                                class="oe-button"
+                                id="flip-opening-board"
+                                type="button"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >swap_vert</span
+                                >
+                                Flip Board
+                            </button>
+                            <button
+                                class="oe-button oe-toggle-arrows active"
+                                id="toggle-opening-arrows"
+                                type="button"
+                                aria-pressed="true"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >arrow_outward</span
+                                >
+                                Arrows
+                            </button>
+                            <button
+                                class="oe-button"
+                                id="reset-opening-board"
+                                type="button"
+                            >
+                                <span class="material-symbols-outlined"
+                                    >refresh</span
+                                >
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="oe-card oe-theory-card">
+                    <div class="oe-card-heading">
+                        <h2>
+                            <span class="material-symbols-outlined"
+                                >psychology</span
+                            >
+                            Opening Theory &amp; Strategic Plans
+                        </h2>
+                        <span class="oe-mono">B90 · Najdorf</span>
+                    </div>
+                    <div class="oe-plans">
+                        <article class="oe-plan oe-white-plan">
+                            <h3><span></span> White's Attacking Plans</h3>
+                            <p>
+                                The
+                                <strong>English Attack</strong> (6. Be3, f3,
+                                Qd2, 0-0-0, g4-g5) launches a rapid kingside
+                                pawn storm. <strong>6. Bg5</strong> is a sharper
+                                alternative, targeting f6 and e6.
+                            </p>
+                        </article>
+                        <article class="oe-plan oe-black-plan">
+                            <h3><span></span> Black's Queenside Counterplay</h3>
+                            <p>
+                                Black can prepare
+                                <strong>...e5</strong> to challenge the
+                                d4-knight, or expand with
+                                <strong>...b5</strong> and
+                                <strong>...Bb7</strong> to pressure e4 along the
+                                c-file.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <div class="oe-right-column">
+                <section class="oe-card oe-candidates-card">
+                    <div class="oe-card-heading oe-candidates-heading">
+                        <div>
+                            <h2>Candidate Moves &amp; Results</h2>
+                            <p>Move frequency and master-game outcomes</p>
+                        </div>
+                        <span class="oe-games-total" id="candidate-games-total"
+                            >339,830 Total Games</span
+                        >
+                    </div>
+                    <div class="oe-table-scroll">
+                        <table class="oe-candidate-table">
+                            <thead>
+                                <tr>
+                                    <th>Move</th>
+                                    <th class="oe-number-cell">Games</th>
+                                    <th>Win / Draw / Loss</th>
+                                    <th class="oe-number-cell">Avg Rating</th>
+                                    <th class="oe-number-cell">Eval</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    class="oe-candidate-row active"
+                                    data-candidate="be3"
+                                >
+                                    <td>
+                                        <span
+                                            class="oe-move-dot oe-dot-green"
+                                        ></span
+                                        ><strong>6. Be3</strong>
+                                    </td>
+                                    <td class="oe-number-cell">112,450</td>
+                                    <td>
+                                        <div class="oe-wdl">
+                                            <div
+                                                class="oe-wdl-bar"
+                                                aria-label="38 percent white wins, 34 percent draws, 28 percent black wins"
+                                            >
+                                                <i style="width: 38%"></i>
+                                                <i style="width: 34%"></i>
+                                                <i style="width: 28%"></i>
+                                            </div>
+                                            <div class="oe-wdl-labels">
+                                                <span>38%</span><span>34%</span
+                                                ><span>28%</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="oe-number-cell">2642</td>
+                                    <td class="oe-number-cell">
+                                        <span class="oe-eval-tag">+0.35</span>
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="oe-candidate-row"
+                                    data-candidate="bg5"
+                                >
+                                    <td>
+                                        <span
+                                            class="oe-move-dot oe-dot-blue"
+                                        ></span
+                                        ><strong>6. Bg5</strong>
+                                    </td>
+                                    <td class="oe-number-cell">94,120</td>
+                                    <td>
+                                        <div class="oe-wdl">
+                                            <div class="oe-wdl-bar">
+                                                <i style="width: 36%"></i>
+                                                <i style="width: 35%"></i>
+                                                <i style="width: 29%"></i>
+                                            </div>
+                                            <div class="oe-wdl-labels">
+                                                <span>36%</span><span>35%</span
+                                                ><span>29%</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="oe-number-cell">2658</td>
+                                    <td class="oe-number-cell">
+                                        <span class="oe-eval-tag">+0.28</span>
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="oe-candidate-row"
+                                    data-candidate="be2"
+                                >
+                                    <td>
+                                        <span
+                                            class="oe-move-dot oe-dot-amber"
+                                        ></span
+                                        ><strong>6. Be2</strong>
+                                    </td>
+                                    <td class="oe-number-cell">68,300</td>
+                                    <td>
+                                        <div class="oe-wdl">
+                                            <div class="oe-wdl-bar">
+                                                <i style="width: 34%"></i>
+                                                <i style="width: 38%"></i>
+                                                <i style="width: 28%"></i>
+                                            </div>
+                                            <div class="oe-wdl-labels">
+                                                <span>34%</span><span>38%</span
+                                                ><span>28%</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="oe-number-cell">2615</td>
+                                    <td class="oe-number-cell">
+                                        <span
+                                            class="oe-eval-tag oe-eval-neutral"
+                                            >+0.22</span
+                                        >
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="oe-candidate-row"
+                                    data-candidate="bc4"
+                                >
+                                    <td>
+                                        <span
+                                            class="oe-move-dot oe-dot-muted"
+                                        ></span
+                                        ><strong>6. Bc4</strong>
+                                    </td>
+                                    <td class="oe-number-cell">31,840</td>
+                                    <td>
+                                        <div class="oe-wdl">
+                                            <div class="oe-wdl-bar">
+                                                <i style="width: 39%"></i>
+                                                <i style="width: 29%"></i>
+                                                <i style="width: 32%"></i>
+                                            </div>
+                                            <div class="oe-wdl-labels">
+                                                <span>39%</span><span>29%</span
+                                                ><span>32%</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="oe-number-cell">2540</td>
+                                    <td class="oe-number-cell">
+                                        <span class="oe-eval-tag oe-eval-muted"
+                                            >+0.15</span
+                                        >
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="oe-candidate-row"
+                                    data-candidate="f3"
+                                >
+                                    <td>
+                                        <span
+                                            class="oe-move-dot oe-dot-muted"
+                                        ></span
+                                        ><strong>6. f3</strong>
+                                    </td>
+                                    <td class="oe-number-cell">18,920</td>
+                                    <td>
+                                        <div class="oe-wdl">
+                                            <div class="oe-wdl-bar">
+                                                <i style="width: 37%"></i>
+                                                <i style="width: 33%"></i>
+                                                <i style="width: 30%"></i>
+                                            </div>
+                                            <div class="oe-wdl-labels">
+                                                <span>37%</span><span>33%</span
+                                                ><span>30%</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="oe-number-cell">2621</td>
+                                    <td class="oe-number-cell">
+                                        <span
+                                            class="oe-eval-tag oe-eval-neutral"
+                                            >+0.31</span
+                                        >
+                                    </td>
+                                </tr>
+                                <tr
+                                    class="oe-candidate-row"
+                                    data-candidate="h3"
+                                >
+                                    <td>
+                                        <span
+                                            class="oe-move-dot oe-dot-muted"
+                                        ></span
+                                        ><strong>6. h3</strong>
+                                    </td>
+                                    <td class="oe-number-cell">14,200</td>
+                                    <td>
+                                        <div class="oe-wdl">
+                                            <div class="oe-wdl-bar">
+                                                <i style="width: 35%"></i>
+                                                <i style="width: 36%"></i>
+                                                <i style="width: 29%"></i>
+                                            </div>
+                                            <div class="oe-wdl-labels">
+                                                <span>35%</span><span>36%</span
+                                                ><span>29%</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="oe-number-cell">2634</td>
+                                    <td class="oe-number-cell">
+                                        <span
+                                            class="oe-eval-tag oe-eval-neutral"
+                                            >+0.24</span
+                                        >
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="oe-wdl-legend">
+                        <span><i></i> White wins</span>
+                        <span><i></i> Draws</span>
+                        <span><i></i> Black wins</span>
+                    </div>
+                </section>
+
+                <section class="oe-card oe-games-card">
+                    <div class="oe-card-heading">
+                        <h2>
+                            <span class="material-symbols-outlined"
+                                >history</span
+                            >
+                            Najdorf Game History
+                        </h2>
+                        <span class="oe-mono">B90</span>
+                    </div>
+                    <!-- Placeholder rows reserve the game-history layout for backend data. -->
+                    <article class="oe-game-row">
+                        <div>
+                            <div class="oe-game-title">
+                                <strong>White Player vs Black Player</strong>
+                                <span class="oe-result-draw">—</span>
+                            </div>
+                            <p>Year — <i></i> ECO B90 <i></i> — moves</p>
+                        </div>
+                        <span class="oe-game-action">
+                            View game <span>→</span>
+                        </span>
+                    </article>
+                    <article class="oe-game-row">
+                        <div>
+                            <div class="oe-game-title">
+                                <strong>Player 1 vs Player 2</strong>
+                                <span class="oe-result-draw">—</span>
+                            </div>
+                            <p>Year — <i></i> ECO B90 <i></i> — moves</p>
+                        </div>
+                        <span class="oe-game-action">
+                            View game <span>→</span>
+                        </span>
+                    </article>
+                    <article class="oe-game-row">
+                        <div>
+                            <div class="oe-game-title">
+                                <strong>Player 3 vs Player 4</strong>
+                                <span class="oe-result-draw">—</span>
+                            </div>
+                            <p>Year — <i></i> ECO B90 <i></i> — moves</p>
+                        </div>
+                        <span class="oe-game-action">
+                            View game <span>→</span>
+                        </span>
+                    </article>
+                </section>
+            </div>
+        </div>
+        <div
+            class="oe-toast"
+            id="opening-toast"
+            role="status"
+            aria-live="polite"
+        ></div>
+    </div>
+</main>
+{% endblock %} {% block page_js %}
+
+<script src="{{ url_for('static', filename='js/bord-arrows.js') }}"></script>
+<script src="{{ url_for('static', filename='js/logic-moves.js') }}"></script>
+<script src="{{ url_for('static', filename='js/menu_activity.js') }}"></script>
+<script src="{{ url_for('static', filename='js/opening-explorer.js') }}"></script>
+
+{% endblock %}

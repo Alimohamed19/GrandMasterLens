@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>{% block title %}GrandMasterLens{% endblock %}</title>
+
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/chessboard-1.0.0.min.css') }}"
+        />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='static/fonts/material-symbols/outlined.css') }}"
+        />
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='css/style.css') }}"
+        />
+
+        {% block page_css %}{% endblock %}
+
+        <script src="{{ url_for('static', filename='js/jq/jquery-3.7.1.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/chessbord/chessboard-1.0.0.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/board-settings.js') }}"></script>
+    </head>
+    <body>
+        <section id="import-game" class="import-game" hidden>
+            <div class="contener-center">
+                <div class="title">
+                    <span class="material-symbols-outlined">upload_file</span>
+                    <h3>Import Chess Game</h3>
+                    <button  type="button" class="btn-close close-import-game" data-cansel="close"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <div class="gamgepgn">
+                    <label for="Game-pgn">Paste PGN text:</label>
+                    <textarea name="Game-pgn" id="Game-pgn" rows="5" placeholder="[Event &quot;World Championship&quot;]
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4..."></textarea>
+                </div>
+                <div class="buttons">
+                    <button type="button" class="close-import-game"  data-cansel="cansel">Cancel</button>
+                    <button type="button" class="bg-green">Load & Analyze Now</button>
+                </div>
+            </div>
+        </section>
+        {% block top_page %}{% endblock %}
+        <header>
+            <button class="menu-btn" id="menu-btn" type="button">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <div class="left-header">
+                <div class="logo">
+                    <img
+                        src="{{ url_for('static', filename='static/images/logo.png') }}"
+                        alt="Logo"
+                    />
+                    <span class="logo-text">GrandMasterLens</span>
+                    <p class="logo-subtext">Advanced Chess Analysis Platform</p>
+                </div>
+            </div>
+            <div class="line-h"></div>
+            <div class="engine">
+                <div class="green-point"></div>
+                <span class="engine-name"
+                    >Stokfish 16.1 NNUE
+                    <div class="depath">(Depth 28/40)</div></span
+                >
+            </div>
+            <div class="right-header">
+                <button type="button" id="import-game-btn" class="import bg-green">
+                    <span class="material-symbols-outlined text-[18px]"
+                        >upload_file</span
+                    >
+                    import GAME (PGN)
+                </button>
+                <button type="button" class="export">
+                    <span class="material-symbols-outlined text-[18px]"
+                        >ios_share</span
+                    >
+                    Export
+                </button>
+                <button title="Reset Position" type="button" class="rest">
+                    <span class="material-symbols-outlined text-[18px]"
+                        >restart_alt</span
+                    >
+                    Reset
+                </button>
+                <button
+                    title="Board & Arrow Settings"
+                    type="button"
+                    class="setting"
+                >
+                    <span class="material-symbols-outlined"
+                        >tune</span
+                    >
+                </button>
+            </div>
+        </header>
+
+        <div class="space-hedder"></div>
+
+        <section class="containt">
+            <div class="menu">
+                <span class="menu-title">ANALYSIS TOOLS</span>
+                <ul class="list-menu">
+                    <li {% if page == 'board_game' %}class='active'{% endif %}>
+                        <a href="{{ url_for('board_game') }}">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >sports_score</span
+                            >
+                            <span>Board &amp; engin</span>
+                        </a>
+                    </li >
+                    <li {% if page == 'opening_explorer' %}class='active'{% endif %}>
+                        <a href="{{ url_for('opening_explorer') }}">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >menu_book</span
+                            >
+                            <span>Opening Explorer</span>
+                        </a>
+                    </li>
+                    <li {% if page == 'eval_graph' %}class='active'{% endif %}>
+                        <a href="{{ url_for('eval_graph') }}">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >show_chart</span
+                            >
+                            <span>Eval Graph</span>
+                        </a>
+                    </li>
+                    <li {% if page == 'game_accuracy' %}class='active'{% endif %}>
+                        <a href="{{ url_for('game_accuracy') }}">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >verified</span
+                            >
+                            <span>Game Accuracy &amp; Errors</span>
+                        </a>
+                    </li>
+                    <li {% if page == 'cloud_engine' %}class='active'{% endif %}>
+                        <a
+                            href="{{ url_for('cloud_engine') }}"
+                            aria-current="page"
+                        >
+                            <span class="material-symbols-outlined text-[20px]"
+                                >cloud</span
+                            >
+                            <span>Cloud Engine Power</span>
+                        </a>
+                    </li>
+                    <li {% if page == 'settings' %}class='active'{% endif %}>
+                        <a href="{{ url_for('setting') }}">
+                            <span class="material-symbols-outlined text-[20px]"
+                                >palette</span
+                            >
+                            <span>Board &amp; Arrow Settings</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="engine-settings-panel">
+                    <div class="setting-item">
+                        <span class="setting-label">Multi-PV Lines</span>
+                        <span
+                            class="setting-value font-green"
+                            id="sidebar-multipv-value"
+                        ></span>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">Engine Threads</span>
+                        <span
+                            class="setting-value"
+                            id="sidebar-engine-resources"
+                        ></span>
+                    </div>
+                </div>
+            </div>
+
+            {% block content %}{% endblock %}
+        </section>
+        <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+        {% block page_js %}{% endblock %}
+    </body>
+</html>
