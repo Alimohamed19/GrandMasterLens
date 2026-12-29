@@ -196,7 +196,7 @@ const GrandMasterLensBoardSettings = {
         wrapper.dataset.moveSelectionStyle = style;
     },
 
-    configureMoveInput(board, wrapperId, initialMode) {
+    configureMoveInput(board, wrapperId, initialMode, onMove, onSelect, onClear) {
         const wrapper = document.getElementById(wrapperId);
         if (!wrapper || !board) {
             throw new Error(`Cannot configure move input for board wrapper "${wrapperId}".`);
@@ -214,6 +214,7 @@ const GrandMasterLensBoardSettings = {
                     ?.classList.remove("move-control-selected");
             }
             selectedSquare = null;
+            if (onClear) onClear();
         };
 
         const readSquare = (target) => {
@@ -241,16 +242,30 @@ const GrandMasterLensBoardSettings = {
                 }
 
                 const position = board.position();
-                const piece = position[selectedSquare];
-                if (!piece) {
+                const selectedPiece = position[selectedSquare];
+                if (!selectedPiece) {
                     clearSelection();
                     return;
                 }
 
-                delete position[selectedSquare];
-                position[targetSquare] = piece;
+                const targetPiece = position[targetSquare];
+                if (targetPiece && targetPiece[0] === selectedPiece[0]) {
+                    clearSelection();
+                    selectedSquare = targetSquare;
+                    square.classList.add("move-control-selected");
+                    if (onSelect) onSelect(targetSquare);
+                    return;
+                }
+
+                const fromSquare = selectedSquare;
                 clearSelection();
-                board.position(position);
+                if (onMove) {
+                    onMove(fromSquare, targetSquare);
+                } else {
+                    delete position[fromSquare];
+                    position[targetSquare] = selectedPiece;
+                    board.position(position);
+                }
                 return;
             }
 
@@ -258,6 +273,7 @@ const GrandMasterLensBoardSettings = {
             if (!position[targetSquare]) return;
             selectedSquare = targetSquare;
             square.classList.add("move-control-selected");
+            if (onSelect) onSelect(targetSquare);
             if (mode === "click") event.stopPropagation();
         };
 

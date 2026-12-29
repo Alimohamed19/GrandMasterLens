@@ -13,16 +13,18 @@ class MoveClassfication{
 
     addMoveClassfication(squre , classficationImageName){
 
-
-        const mySqure = this.board.querySelector(`[data-square="${squre}"`);
-
+        if (!/^[a-h][1-8]$/.test(squre)) {
+            throw new Error(`Invalid chess square: "${squre}".`);
+        }
+        const mySqure = this.board.querySelector(`[data-square="${squre}"]`);
+        if (!mySqure) {
+            throw new Error(`Chess square "${squre}" was not found.`);
+        }
         const check_classfiction = mySqure.querySelector(`#${squre}-classfication`);
 
         if (check_classfiction){
-            console.error("this squre have a image classfication can you use replaceClassfication or remveClassfication and tray agine");
-            return
-
-            // console.log(check_classfiction)
+            this.replaceClassfication(squre, classficationImageName);
+            return;
         }
 
 
@@ -43,19 +45,12 @@ class MoveClassfication{
     }
 
     removeClassfication(squre){
-        const classfiySqure = this.#squresClassfictions[squre]
-        if (!classfiySqure){
-            console.error(`squre ${squre} not have classfication`);
-            return;
-        }
-        const mySqure = this.board.querySelector(`[data-square="${squre}"`);
+        const mySqure = this.board.querySelector(`[data-square="${squre}"]`);
         const check_classfiction = mySqure.querySelector(`#${squre}-classfication`);
 
         delete this.#squresClassfictions[squre];
         if (!check_classfiction){
-            console.error(`image ${squre} arly remved`);
-            return
-            // console.log(check_classfiction)
+            return;
         }
 
         mySqure.removeChild(check_classfiction)
@@ -68,19 +63,20 @@ class MoveClassfication{
         }
     }
     replaceClassfication(squre , classficationImageName){
-        const mySqure = this.board.querySelector(`[data-square="${squre}"`);
+        const mySqure = this.board.querySelector(`[data-square="${squre}"]`);
+        if (!mySqure) {
+            throw new Error(`Chess square "${squre}" was not found.`);
+        }
 
         const classfictionImage = mySqure.querySelector(`#${squre}-classfication`);
 
         if (!classfictionImage){
-            console.error("this squre not have a image classfication can you use addMoveClassfication method");
+            this.addMoveClassfication(squre, classficationImageName);
             return;
-
-            // console.log(check_classfiction)
         }
 
         classfictionImage.src = this.imagesPath.replaceAll("{imageClassfiction}" , classficationImageName);
-        imageClassfication.dataset.image = classficationImageName;
+        classfictionImage.dataset.image = classficationImageName;
         this.#squresClassfictions[squre] = classficationImageName
 
     }

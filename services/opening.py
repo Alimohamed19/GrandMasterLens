@@ -6,7 +6,7 @@ import chess.pgn, requests
 from pathlib import Path
 
 BASE = "https://raw.githubusercontent.com/lichess-org/chess-openings/master/"
-CACHE = Path(__file__).with_name("opening_book.pkl")
+CACHE = Path(__file__).parent.parent / "data" / "opening_book.pkl"
 
 @lru_cache(maxsize=1)
 def load_book():

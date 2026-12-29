@@ -2,7 +2,7 @@ import chess
 import chess.engine
 import chess.pgn
 import time
-from check_sacrifice import check_sacrifice
+from setup.test_chess.check_sacrifice import check_sacrifice
 ENGINE_PATH = r"C:\stockfish\stockfish-windows-x86-64-universal.exe"
 PGN_PATH = "test_chess/game.pgn"
 

@@ -38,8 +38,9 @@
                 </div>
                 <div class="buttons">
                     <button type="button" class="close-import-game"  data-cansel="cansel">Cancel</button>
-                    <button type="button" class="bg-green">Load & Analyze Now</button>
+                    <button type="button" class="bg-green" id="load-analyze-pgn">Load & Analyze Now</button>
                 </div>
+                <p id="import-analysis-status" role="status" aria-live="polite"></p>
             </div>
         </section>
         {% block top_page %}{% endblock %}
@@ -102,59 +103,48 @@
             <div class="menu">
                 <span class="menu-title">ANALYSIS TOOLS</span>
                 <ul class="list-menu">
-                    <li {% if page == 'board_game' %}class='active'{% endif %}>
-                        <a href="{{ url_for('board_game') }}">
-                            <span class="material-symbols-outlined text-[20px]"
-                                >sports_score</span
-                            >
-                            <span>Board &amp; engin</span>
-                        </a>
-                    </li >
-                    <li {% if page == 'opening_explorer' %}class='active'{% endif %}>
-                        <a href="{{ url_for('opening_explorer') }}">
-                            <span class="material-symbols-outlined text-[20px]"
-                                >menu_book</span
-                            >
-                            <span>Opening Explorer</span>
-                        </a>
-                    </li>
-                    <li {% if page == 'eval_graph' %}class='active'{% endif %}>
-                        <a href="{{ url_for('eval_graph') }}">
-                            <span class="material-symbols-outlined text-[20px]"
-                                >show_chart</span
-                            >
-                            <span>Eval Graph</span>
-                        </a>
-                    </li>
-                    <li {% if page == 'game_accuracy' %}class='active'{% endif %}>
-                        <a href="{{ url_for('game_accuracy') }}">
-                            <span class="material-symbols-outlined text-[20px]"
-                                >verified</span
-                            >
-                            <span>Game Accuracy &amp; Errors</span>
-                        </a>
-                    </li>
-                    <li {% if page == 'cloud_engine' %}class='active'{% endif %}>
-                        <a
-                            href="{{ url_for('cloud_engine') }}"
-                            aria-current="page"
-                        >
-                            <span class="material-symbols-outlined text-[20px]"
-                                >cloud</span
-                            >
-                            <span>Cloud Engine Power</span>
-                        </a>
-                    </li>
-                    <li {% if page == 'settings' %}class='active'{% endif %}>
-                        <a href="{{ url_for('setting') }}">
-                            <span class="material-symbols-outlined text-[20px]"
-                                >palette</span
-                            >
-                            <span>Board &amp; Arrow Settings</span>
-                        </a>
-                    </li>
-                </ul>
+    <li {% if page == 'board_game' %}class='active'{% endif %}>
+        <a href="{{ url_for('main.board_game') }}">
+            <span class="material-symbols-outlined text-[20px]">sports_score</span>
+            <span>Board &amp; engin</span>
+        </a>
+    </li>
 
+    <li {% if page == 'opening_explorer' %}class='active'{% endif %}>
+        <a href="{{ url_for('main.opening_explorer') }}">
+            <span class="material-symbols-outlined text-[20px]">menu_book</span>
+            <span>Opening Explorer</span>
+        </a>
+    </li>
+
+    <li {% if page == 'eval_graph' %}class='active'{% endif %}>
+        <a href="{{ url_for('main.eval_graph') }}">
+            <span class="material-symbols-outlined text-[20px]">show_chart</span>
+            <span>Eval Graph</span>
+        </a>
+    </li>
+
+    <li {% if page == 'game_accuracy' %}class='active'{% endif %}>
+        <a href="{{ url_for('main.game_accuracy') }}">
+            <span class="material-symbols-outlined text-[20px]">verified</span>
+            <span>Game Accuracy &amp; Errors</span>
+        </a>
+    </li>
+
+    <li {% if page == 'cloud_engine' %}class='active'{% endif %}>
+        <a href="{{ url_for('main.cloud_engine') }}" aria-current="page">
+            <span class="material-symbols-outlined text-[20px]">cloud</span>
+            <span>Cloud Engine Power</span>
+        </a>
+    </li>
+
+    <li {% if page == 'settings' %}class='active'{% endif %}>
+        <a href="{{ url_for('main.setting') }}">
+            <span class="material-symbols-outlined text-[20px]">palette</span>
+            <span>Board &amp; Arrow Settings</span>
+        </a>
+    </li>
+</ul>
                 <div class="engine-settings-panel">
                     <div class="setting-item">
                         <span class="setting-label">Multi-PV Lines</span>

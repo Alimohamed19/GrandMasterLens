@@ -248,24 +248,42 @@ class analyses:
         }
 
     # ---------- الدالة الرئيسية ----------
-    def analyze(self, progress=None):
-        """تحلل الخط الأساسي. progress(done, total) بتتنده بعد كل نقلة."""
+    def analyze(self, progress=None, should_stop=None):
+        """Analyze the mainline."""
+
         nodes = list(self.game.mainline())
         ranges = chess_phases.analyze(self.game)[3]
         names = game_accurcy.PHASES
+
         self.accuracy_data.reset()
+
         for i, node in enumerate(nodes, 1):
+
+            if should_stop and should_stop():
+                return None
+
             report = self._classify(node, "main")
+
             report["phase"] = next(
                 (names[k] for k, (s, e) in enumerate(ranges) if s <= i < e),
-                names[-1])
+                names[-1]
+            )
+
             self.reports[node] = report
+
             self.accuracy_data.add_move(
-                report["color"], report["cp_before"], report["cp_after"],
-                report["label"], san=report["san"], phase=report["phase"],
-                move_number=report["move_number"])
+                report["color"],
+                report["cp_before"],
+                report["cp_after"],
+                report["label"],
+                san=report["san"],
+                phase=report["phase"],
+                move_number=report["move_number"]
+            )
+
             if progress:
                 progress(i, len(nodes))
+
         return self.mainline()
 
     # ---------- التفريعات ----------

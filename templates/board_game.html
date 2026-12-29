@@ -6,16 +6,16 @@ block content %}
         <div class="bar-left-info">
             <div class="engine-status-wrapper">
                 <div class="point-status"></div>
-                <span class="engine-name"> STOCKFISH 16.1 </span>
-                <span class="depth">| Depth 32</span>
+                <span class="engine-name" id="engine-status">Stockfish</span>
+                <span class="depth">| Depth 18</span>
             </div>
         </div>
         <!-- bar-left-info -->
 
         <div class="opennig-info">
             <span class="material-symbols-outlined">menu_book</span>
-            <span class="open-name">Sicilian Defense: Najdorf</span>
-            <span class="ECO">B90</span>
+            <span class="open-name">Import PGN to identify opening</span>
+            <span class="ECO">—</span>
         </div>
 
         <div class="bar-actions">
@@ -61,7 +61,7 @@ block content %}
                         <span class="name">Engine Evaluation</span>
                     </div>
                     <div class="eval-engine">
-                        <span>+0.82</span>
+                        <span id="engine-eval">جارٍ التحليل...</span>
                     </div>
                 </div>
                 <div class="evaluation-bar">
@@ -70,108 +70,23 @@ block content %}
                     </div>
                     <div class="eval-detalies">
                         <span class="white-advantage"
-                            >White Advantage (+0.82)</span
+                            id="analysis-status"
+                            >جاري تحليل الوضعية الحالية</span
                         >
-                        <span class="speed">Speed: 3.4M nps</span>
+                        <span class="speed" id="analysis-detail"></span>
                     </div>
-                </div>
-                <div class="suggested-moves">
-                    <div class="move active">
-                        <div class="move-detailse">
-                            <span class="point green"></span>
-                            <span class="number-move">1.</span>
-                            <span class="moves-name">e4 e5</span>
-                        </div>
-                        <span class="evalue-add green">+0.82</span>
-                    </div>
-                    <div class="move">
-                        <div class="move-detailse">
-                            <span class="point"></span>
-                            <span class="number-move">2.</span>
-                            <span class="moves-name">Nf3 Nc6</span>
-                        </div>
-                        <span class="evalue-add">+0.45</span>
-                    </div>
-                    <div class="move">
-                        <div class="move-detailse">
-                            <span class="point"></span>
-                            <span class="number-move">2.</span>
-                            <span class="moves-name">Bb6 Nf3</span>
-                        </div>
-                        <span class="evalue-add">+0.28</span>
+                    <div class="suggested-moves" id="suggested-moves">
+                        <div class="analysis-empty">بانتظار أفضل نقلة مقترحة...</div>
                     </div>
                 </div>
             </div>
             <div class="game-history">
                 <div class="head">
                     <span class="title">Move list</span>
-                    <span class="count-move"> Move 4/6 </span>
+                    <span class="count-move" id="count-move">0 نقلات</span>
                 </div>
-                <div class="list-moves">
-                    <div class="move">
-                        <span class="move-number">1.</span>
-                        <div class="moves">
-                            <div class="white-move">
-                                <span class="move-code">e4</span>
-                                <span class="icon icon-best"></span>
-                            </div>
-                            <!--white-move-->
-                            <div class="balck-move">
-                                <span class="move-code">c5</span>
-                                <span class="icon icon-good"></span>
-                            </div>
-                        </div>
-                        <!--black-move-->
-                    </div>
-                    <!--move-->
-                    <div class="move">
-                        <span class="move-number">2.</span>
-                        <div class="moves">
-                            <div class="white-move">
-                                <span class="move-code">Nf3</span>
-                                <span class="icon icon-best"></span>
-                            </div>
-                            <!--white-move-->
-                            <div class="balck-move">
-                                <span class="move-code">d6</span>
-                                <span class="icon icon-good"></span>
-                            </div>
-                        </div>
-                        <!--black-move-->
-                    </div>
-                    <!--move-->
-                    <div class="move active">
-                        <span class="move-number">3.</span>
-                        <div class="moves">
-                            <div class="white-move active">
-                                <span class="move-code">d4</span>
-                                <span class="accurcy-move">99%</span>
-                            </div>
-                            <!--white-move-->
-                            <div class="balck-move">
-                                <span class="move-code">cxd4</span>
-                                <span class="icon icon-best"></span>
-                            </div>
-                        </div>
-                        <!--black-move-->
-                    </div>
-                    <!--move-->
-                    <div class="move">
-                        <span class="move-number">4.</span>
-                        <div class="moves">
-                            <div class="white-move">
-                                <span class="move-code">Nxd4</span>
-                                <span class="icon icon-best"></span>
-                            </div>
-                            <!--white-move-->
-                            <div class="balck-move">
-                                <span class="move-code">Nc6</span>
-                                <span class="icon icon-inaccuracy"></span>
-                            </div>
-                        </div>
-                        <!--black-move-->
-                    </div>
-                    <!--move-->
+                <div class="list-moves" id="list-moves" aria-live="polite">
+                    <div class="analysis-empty">ابدأ اللعب أو استورد PGN لعرض تسلسل النقلات.</div>
                 </div>
                 <!--list-move-->
             </div>
